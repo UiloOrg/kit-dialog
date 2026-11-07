@@ -1,0 +1,79 @@
+# UDialog 对话框
+
+> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+
+模态对话框，支持尺寸、遮罩与 Esc 关闭、焦点管理以及头/脚插槽。
+
+- 分类：浮层
+- 起始版本：0.1.0
+- 文档：[dialog](../../../docs/components/dialog.md)
+
+## 安装
+
+```bash
+pnpm add @uilo/kit-dialog
+```
+
+按需引入样式：
+
+```ts
+import '@uilo/kit-dialog/style.css';
+```
+
+## 使用
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UDialog } from '@uilo/kit-dialog';
+
+const open = ref(false);
+</script>
+
+<template>
+  <UButton variant="primary" @click="open = true">打开对话框</UButton>
+  <UDialog v-model:open="open" title="安装应用" label="安装应用">
+    将从市场安装所选应用，安装完成后可在应用列表启动。
+    <template #footer>
+      <UButton size="sm" @click="open = false">取消</UButton>
+      <UButton variant="primary" size="sm" @click="open = false">确认安装</UButton>
+    </template>
+  </UDialog>
+</template>
+```
+
+## API
+
+### 属性
+
+| 属性               | 类型            | 默认值 | 说明                                  |
+| ------------------ | --------------- | ------ | ------------------------------------- |
+| `appendTo?`        | `OverlayTarget` | `—`    | 挂载位置；默认使用全局 overlay 容器。 |
+| `open`             | `boolean`       | `—`    | 是否打开。                            |
+| `title?`           | `string`        | `—`    | 标题。                                |
+| `label?`           | `string`        | `—`    | 无标题时的无障碍名称。                |
+| `size?`            | `'sm'           | 'md'   | 'lg'`                                 | `'md'` | 尺寸。 |
+| `closeOnBackdrop?` | `boolean`       | `true` | 点击遮罩关闭。                        |
+| `closeOnEscape?`   | `boolean`       | `true` | 按 Esc 关闭。                         |
+
+### 事件
+
+| 事件          | 参数              | 说明               |
+| ------------- | ----------------- | ------------------ |
+| `update:open` | `[open: boolean]` | 请求切换打开状态。 |
+| `close`       | `[]`              | 关闭。             |
+
+### 插槽
+
+| 插槽      | 说明             |
+| --------- | ---------------- |
+| `header`  | 头部自定义内容。 |
+| `default` | 主体内容。       |
+| `footer`  | 底部操作。       |
+
+## 示例
+
+- `BasicDemo.vue`：基础用法
+- `FunctionDemo.vue`：函数调用

@@ -1,0 +1,18 @@
+{
+  "meta.title": "Dialog",
+  "meta.description": "Modal dialog with sizes, backdrop and Escape dismissal, focus management and header/footer slots.",
+  "props.open": "Whether the dialog is open.",
+  "props.title": "Dialog title.",
+  "props.label": "Accessible name when no title is provided.",
+  "props.size": "Panel width.",
+  "props.closeOnBackdrop": "Close when the backdrop is clicked.",
+  "props.closeOnEscape": "Close on Escape.",
+  "events.update:open": "Requested open state change.",
+  "events.close": "Emitted when the dialog closes.",
+  "slots.header": "Custom header.",
+  "slots.default": "Body content.",
+  "slots.footer": "Footer actions.",
+  "examples.BasicDemo": "Basic usage",
+  "examples.FunctionDemo": "Function call",
+  "props.appendTo": "Mount target; defaults to the global overlay container."
+}

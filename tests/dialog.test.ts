@@ -1,0 +1,121 @@
+import { mount } from '@vue/test-utils';
+import { nextTick } from 'vue';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { alert, confirm, openDialog } from '../src';
+import UDialog from '../src/UDialog.vue';
+
+const options = { global: { stubs: { teleport: true } } };
+
+describe('UDialog', () => {
+  it('打开时渲染标题与插槽内容', () => {
+    const wrapper = mount(UDialog, {
+      ...options,
+      props: { open: true, title: '安装应用' },
+      slots: { default: '确认安装', footer: '操作' },
+    });
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(true);
+    expect(wrapper.find('.u-dialog__title').text()).toBe('安装应用');
+    expect(wrapper.find('.u-dialog__body').text()).toBe('确认安装');
+    expect(wrapper.find('.u-dialog__footer').text()).toBe('操作');
+  });
+
+  it('关闭时不渲染', () => {
+    const wrapper = mount(UDialog, { ...options, props: { open: false, title: '标题' } });
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false);
+  });
+
+  it('点击遮罩、按 Esc 都会请求关闭', async () => {
+    const wrapper = mount(UDialog, { ...options, props: { open: true, title: '标题' } });
+    await wrapper.find('.u-dialog').trigger('mousedown');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await wrapper.vm.$nextTick();
+    const events = wrapper.emitted('update:open') ?? [];
+    expect(events).toEqual([[false], [false]]);
+    expect(wrapper.emitted('close')).toHaveLength(2);
+  });
+
+  it('可关闭遮罩与 Esc 行为', async () => {
+    const wrapper = mount(UDialog, {
+      ...options,
+      props: { open: true, title: '标题', closeOnBackdrop: false, closeOnEscape: false },
+    });
+    await wrapper.find('.u-dialog').trigger('mousedown');
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await wrapper.vm.$nextTick();
+    expect(wrapper.emitted('update:open')).toBeUndefined();
+  });
+});
+
+describe('openDialog', () => {
+  it('函数式打开并关闭', async () => {
+    const target = document.createElement('div');
+    document.body.appendChild(target);
+    const handle = openDialog({ title: '标题', appendTo: target });
+    await nextTick();
+    expect(target.querySelector('.u-dialog')).not.toBeNull();
+    handle.close();
+    await nextTick();
+    expect(target.querySelector('.u-dialog')).toBeNull();
+  });
+});
+
+
+describe('openDialog options', () => {
+  beforeEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  it('字符串作为 message', async () => {
+    const handle = openDialog('内容');
+    await nextTick();
+    expect(document.body.textContent).toContain('内容');
+    handle.close();
+  });
+
+  it('支持 props、events、slots', async () => {
+    const handle = openDialog({
+      message: '主体',
+      props: { title: '标题' },
+      events: { close: () => {} },
+      slots: { footer: () => '自定义底部' },
+      appendTo: document.body,
+    });
+    await nextTick();
+    expect(document.body.textContent).toContain('标题');
+    expect(document.body.textContent).toContain('主体');
+    expect(document.body.textContent).toContain('自定义底部');
+    handle.close();
+  });
+
+  it('alert 点击确认后 resolve', async () => {
+    const promise = alert({ message: '提示', confirmText: '确定' });
+    await nextTick();
+    const button = Array.from(document.body.querySelectorAll('button')).find(
+      (item) => item.textContent === '确定',
+    );
+    expect(button).toBeDefined();
+    button!.click();
+    await expect(promise).resolves.toBeUndefined();
+  });
+
+  it('confirm 确认 resolve(true)', async () => {
+    const promise = confirm({ message: '确认?', confirmText: '是', cancelText: '否' });
+    await nextTick();
+    const button = Array.from(document.body.querySelectorAll('button')).find(
+      (item) => item.textContent === '是',
+    );
+    button!.click();
+    await expect(promise).resolves.toBe(true);
+  });
+
+  it('confirm 取消 resolve(false)', async () => {
+    const promise = confirm({ message: '确认?', confirmText: '是', cancelText: '否' });
+    await nextTick();
+    const button = Array.from(document.body.querySelectorAll('button')).find(
+      (item) => item.textContent === '否',
+    );
+    button!.click();
+    await expect(promise).resolves.toBe(false);
+  });
+});

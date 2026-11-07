@@ -6,7 +6,6 @@
 
 - 分类：浮层
 - 起始版本：0.1.0
-- 文档：[dialog](../../../docs/components/dialog.md)
 
 ## 安装
 
@@ -48,30 +47,30 @@ const open = ref(false);
 
 ### 属性
 
-| 属性               | 类型            | 默认值 | 说明                                  |
-| ------------------ | --------------- | ------ | ------------------------------------- |
-| `appendTo?`        | `OverlayTarget` | `—`    | 挂载位置；默认使用全局 overlay 容器。 |
-| `open`             | `boolean`       | `—`    | 是否打开。                            |
-| `title?`           | `string`        | `—`    | 标题。                                |
-| `label?`           | `string`        | `—`    | 无标题时的无障碍名称。                |
-| `size?`            | `'sm'           | 'md'   | 'lg'`                                 | `'md'` | 尺寸。 |
-| `closeOnBackdrop?` | `boolean`       | `true` | 点击遮罩关闭。                        |
-| `closeOnEscape?`   | `boolean`       | `true` | 按 Esc 关闭。                         |
+| 属性 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `appendTo?` | `OverlayTarget` | `—` | 挂载位置；默认使用全局 overlay 容器。 |
+| `open` | `boolean` | `—` | 是否打开。 |
+| `title?` | `string` | `—` | 标题。 |
+| `label?` | `string` | `—` | 无标题时的无障碍名称。 |
+| `size?` | `'sm' | 'md' | 'lg'` | `'md'` | 尺寸。 |
+| `closeOnBackdrop?` | `boolean` | `true` | 点击遮罩关闭。 |
+| `closeOnEscape?` | `boolean` | `true` | 按 Esc 关闭。 |
 
 ### 事件
 
-| 事件          | 参数              | 说明               |
-| ------------- | ----------------- | ------------------ |
+| 事件 | 参数 | 说明 |
+| --- | --- | --- |
 | `update:open` | `[open: boolean]` | 请求切换打开状态。 |
-| `close`       | `[]`              | 关闭。             |
+| `close` | `[]` | 关闭。 |
 
 ### 插槽
 
-| 插槽      | 说明             |
-| --------- | ---------------- |
-| `header`  | 头部自定义内容。 |
-| `default` | 主体内容。       |
-| `footer`  | 底部操作。       |
+| 插槽 | 说明 |
+| --- | --- |
+| `header` | 头部自定义内容。 |
+| `default` | 主体内容。 |
+| `footer` | 底部操作。 |
 
 ## 示例
 

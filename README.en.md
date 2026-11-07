@@ -6,7 +6,6 @@ Modal dialog with sizes, backdrop and Escape dismissal, focus management and hea
 
 - Category：Overlay
 - Since：0.1.0
-- Docs：[dialog](../../../docs/en/components/dialog.md)
 
 ## Install
 
@@ -48,30 +47,30 @@ const open = ref(false);
 
 ### Props
 
-| Prop               | Type            | Default | Description                                             |
-| ------------------ | --------------- | ------- | ------------------------------------------------------- |
-| `appendTo?`        | `OverlayTarget` | `—`     | Mount target; defaults to the global overlay container. |
-| `open`             | `boolean`       | `—`     | Whether the dialog is open.                             |
-| `title?`           | `string`        | `—`     | Dialog title.                                           |
-| `label?`           | `string`        | `—`     | Accessible name when no title is provided.              |
-| `size?`            | `'sm'           | 'md'    | 'lg'`                                                   | `'md'` | Panel width. |
-| `closeOnBackdrop?` | `boolean`       | `true`  | Close when the backdrop is clicked.                     |
-| `closeOnEscape?`   | `boolean`       | `true`  | Close on Escape.                                        |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `appendTo?` | `OverlayTarget` | `—` | Mount target; defaults to the global overlay container. |
+| `open` | `boolean` | `—` | Whether the dialog is open. |
+| `title?` | `string` | `—` | Dialog title. |
+| `label?` | `string` | `—` | Accessible name when no title is provided. |
+| `size?` | `'sm' | 'md' | 'lg'` | `'md'` | Panel width. |
+| `closeOnBackdrop?` | `boolean` | `true` | Close when the backdrop is clicked. |
+| `closeOnEscape?` | `boolean` | `true` | Close on Escape. |
 
 ### Events
 
-| Event         | Payload           | Description                     |
-| ------------- | ----------------- | ------------------------------- |
-| `update:open` | `[open: boolean]` | Requested open state change.    |
-| `close`       | `[]`              | Emitted when the dialog closes. |
+| Event | Payload | Description |
+| --- | --- | --- |
+| `update:open` | `[open: boolean]` | Requested open state change. |
+| `close` | `[]` | Emitted when the dialog closes. |
 
 ### Slots
 
-| Slot      | Description     |
-| --------- | --------------- |
-| `header`  | Custom header.  |
-| `default` | Body content.   |
-| `footer`  | Footer actions. |
+| Slot | Description |
+| --- | --- |
+| `header` | Custom header. |
+| `default` | Body content. |
+| `footer` | Footer actions. |
 
 ## Examples
 

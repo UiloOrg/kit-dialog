@@ -60,7 +60,6 @@ describe('openDialog', () => {
   });
 });
 
-
 describe('openDialog options', () => {
   beforeEach(() => {
     document.body.innerHTML = '';
@@ -77,7 +76,7 @@ describe('openDialog options', () => {
     const handle = openDialog({
       message: '主体',
       props: { title: '标题' },
-      events: { close: () => {} },
+      events: { close: () => undefined },
       slots: { footer: () => '自定义底部' },
       appendTo: document.body,
     });

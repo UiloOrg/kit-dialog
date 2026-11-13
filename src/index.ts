@@ -5,11 +5,11 @@ export type {
   Slots as DialogSlots,
 } from './dialog.types';
 
+import { openOverlay, type OverlayHandle, type OverlayTarget } from '@uilo/kit-overlay';
 import { h, type VNodeChild } from 'vue';
 
-import { openOverlay, type OverlayHandle, type OverlayTarget } from '@uilo/kit-overlay';
-
 import UDialog from './UDialog.vue';
+
 import type { Props } from './dialog.types';
 
 /** 弹窗内容：字符串或渲染函数。 */
@@ -43,8 +43,10 @@ export interface DialogOptions extends Partial<Props> {
   onClose?: () => void;
 }
 
-const normalize = (options: DialogOptions | string): DialogOptions =>
-  typeof options === 'string' ? { message: options } : options;
+const normalize = (options?: DialogOptions | string): DialogOptions => {
+  if (typeof options === 'string') return { message: options };
+  return options ?? {};
+};
 
 const actionStyle = {
   padding: '6px 16px',
@@ -62,63 +64,82 @@ const primaryStyle = {
   color: 'var(--uilo-color-action-primary-fg)',
 };
 
+interface FooterOptions {
+  showConfirm?: boolean | undefined;
+  showCancel?: boolean | undefined;
+  confirmText?: string | undefined;
+  cancelText?: string | undefined;
+  onConfirm?: (() => void) | undefined;
+  onCancel?: (() => void) | undefined;
+  close: () => void;
+}
+
+const createButton = (label: string, style: Record<string, string>, onClick: () => void) =>
+  h('button', { type: 'button', style, onClick }, label);
+
+const createAction = (
+  label: string,
+  style: Record<string, string>,
+  onClick: () => void,
+): VNodeChild => createButton(label, style, onClick);
+
+const createCancelAction = (options: FooterOptions): VNodeChild =>
+  options.showCancel
+    ? createAction(options.cancelText ?? '', actionStyle, () => {
+        options.onCancel?.();
+        options.close();
+      })
+    : null;
+
+const createConfirmAction = (options: FooterOptions): VNodeChild =>
+  options.showConfirm
+    ? createAction(options.confirmText ?? '', { ...actionStyle, ...primaryStyle }, () => {
+        options.onConfirm?.();
+        options.close();
+      })
+    : null;
+
+const createFooter =
+  (options: FooterOptions): (() => VNodeChild) =>
+  () => {
+    if (!options.showConfirm && !options.showCancel) return null;
+    return h('div', { style: { display: 'flex', gap: '8px', justifyContent: 'flex-end' } }, [
+      createCancelAction(options),
+      createConfirmAction(options),
+    ]);
+  };
+
 /** 函数式打开对话框，返回控制句柄。 */
-export const openDialog = (options: DialogOptions | string = {}): OverlayHandle<Record<string, unknown>> => {
+export const openDialog = (
+  options?: DialogOptions | string,
+): OverlayHandle<Record<string, unknown>> => {
   const {
     message,
     props,
     events,
     slots,
     appendTo,
-    confirmText = '',
-    cancelText = '',
-    showConfirm = false,
-    showCancel = false,
+    confirmText,
+    cancelText,
+    showConfirm,
+    showCancel,
     onConfirm,
     onCancel,
     onClose,
     ...rest
   } = normalize(options);
 
-  let handle: OverlayHandle<Record<string, unknown>>;
+  let close = (): void => undefined;
 
-  const footer = (): VNodeChild => {
-    if (!showConfirm && !showCancel) return null;
-    const actions: VNodeChild[] = [];
-    if (showCancel) {
-      actions.push(
-        h(
-          'button',
-          {
-            type: 'button',
-            style: actionStyle,
-            onClick: () => {
-              onCancel?.();
-              handle.close();
-            },
-          },
-          cancelText,
-        ),
-      );
-    }
-    if (showConfirm) {
-      actions.push(
-        h(
-          'button',
-          {
-            type: 'button',
-            style: { ...actionStyle, ...primaryStyle },
-            onClick: () => {
-              onConfirm?.();
-              handle.close();
-            },
-          },
-          confirmText,
-        ),
-      );
-    }
-    return h('div', { style: { display: 'flex', gap: '8px', justifyContent: 'flex-end' } }, actions);
-  };
+  const footer = createFooter({
+    showConfirm,
+    showCancel,
+    confirmText,
+    cancelText,
+    onConfirm,
+    onCancel,
+    close: () => close(),
+  });
 
   const mergedSlots: Record<string, (...args: unknown[]) => unknown> = {
     ...slots,
@@ -128,7 +149,7 @@ export const openDialog = (options: DialogOptions | string = {}): OverlayHandle<
     ...((showConfirm || showCancel) && !slots?.footer ? { footer } : {}),
   };
 
-  handle = openOverlay({
+  const handle = openOverlay({
     component: UDialog,
     kind: 'dialog',
     appendTo,
@@ -137,6 +158,7 @@ export const openDialog = (options: DialogOptions | string = {}): OverlayHandle<
     slots: mergedSlots,
     onClose,
   });
+  close = () => handle.close();
   return handle;
 };
 

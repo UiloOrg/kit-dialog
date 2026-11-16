@@ -153,7 +153,7 @@ export const openDialog = (
     component: UDialog,
     kind: 'dialog',
     appendTo,
-    props: { ...rest, ...props, open: true },
+    props: { ...rest, appendTo, ...props, open: true },
     events,
     slots: mergedSlots,
     onClose,

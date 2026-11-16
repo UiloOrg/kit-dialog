@@ -6,17 +6,12 @@
 
 - 分类：浮层
 - 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-dialog](https://github.com/UiloOrg/kit-dialog)
 
 ## 安装
 
 ```bash
 pnpm add @uilo/kit-dialog
-```
-
-按需引入样式：
-
-```ts
-import '@uilo/kit-dialog/style.css';
 ```
 
 ## 使用
@@ -43,19 +38,25 @@ const open = ref(false);
 </template>
 ```
 
+## 示例
+
+- `BasicDemo.vue`：基础用法
+- `FunctionDemo.vue`：函数调用
+
 ## API
 
 ### 属性
 
-| 属性               | 类型            | 默认值 | 说明                                  |
-| ------------------ | --------------- | ------ | ------------------------------------- |
-| `appendTo?`        | `OverlayTarget` | `—`    | 挂载位置；默认使用全局 overlay 容器。 |
-| `open`             | `boolean`       | `—`    | 是否打开。                            |
-| `title?`           | `string`        | `—`    | 标题。                                |
-| `label?`           | `string`        | `—`    | 无标题时的无障碍名称。                |
-| `size?`            | `'sm'           | 'md'   | 'lg'`                                 | `'md'` | 尺寸。 |
-| `closeOnBackdrop?` | `boolean`       | `true` | 点击遮罩关闭。                        |
-| `closeOnEscape?`   | `boolean`       | `true` | 按 Esc 关闭。                         |
+| 属性               | 类型            | 默认值  | 说明                                       |
+| ------------------ | --------------- | ------- | ------------------------------------------ |
+| `appendTo?`        | `OverlayTarget` | `—`     | 挂载位置；默认使用全局 overlay 容器。      |
+| `inline?`          | `boolean`       | `false` | 内联渲染在文档流中，用于文档或嵌入式预览。 |
+| `open`             | `boolean`       | `—`     | 是否打开。                                 |
+| `title?`           | `string`        | `—`     | 标题。                                     |
+| `label?`           | `string`        | `—`     | 无标题时的无障碍名称。                     |
+| `size?`            | `'sm'           | 'md'    | 'lg'`                                      | `'md'` | 尺寸。 |
+| `closeOnBackdrop?` | `boolean`       | `true`  | 点击遮罩关闭。                             |
+| `closeOnEscape?`   | `boolean`       | `true`  | 按 Esc 关闭。                              |
 
 ### 事件
 
@@ -71,8 +72,3 @@ const open = ref(false);
 | `header`  | 头部自定义内容。 |
 | `default` | 主体内容。       |
 | `footer`  | 底部操作。       |
-
-## 示例
-
-- `BasicDemo.vue`：基础用法
-- `FunctionDemo.vue`：函数调用

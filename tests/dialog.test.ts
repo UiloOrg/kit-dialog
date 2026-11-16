@@ -1,12 +1,11 @@
 import { mount } from '@vue/test-utils';
 import { nextTick } from 'vue';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { alert, confirm, openDialog } from '../src';
 import UDialog from '../src/UDialog.vue';
 
 const options = { global: { stubs: { teleport: true } } };
-const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 describe('UDialog', () => {
   it('打开时渲染标题与插槽内容', () => {
@@ -56,9 +55,7 @@ describe('openDialog', () => {
     await nextTick();
     expect(target.querySelector('.u-dialog')).not.toBeNull();
     handle.close();
-    await nextTick();
-    await flush();
-    expect(target.querySelector('.u-dialog')).toBeNull();
+    await vi.waitFor(() => expect(target.querySelector('.u-dialog')).toBeNull());
   });
 });
 
@@ -122,6 +119,10 @@ describe('openDialog options', () => {
 });
 
 describe('inline 预览', () => {
+  beforeEach(() => {
+    document.body.innerHTML = '';
+  });
+
   it('内联渲染在文档流中而非 body', () => {
     const wrapper = mount(UDialog, { props: { inline: true, open: false, title: '标题' } });
     expect(wrapper.find('.u-popup.is-inline').exists()).toBe(true);

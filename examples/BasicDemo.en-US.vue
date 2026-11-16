@@ -2,7 +2,7 @@
 import { UButton } from '@uilo/kit-button';
 import { ref } from 'vue';
 
-import { UDialog } from '../src';
+import { UDialog } from '@uilo/kit-dialog';
 
 const open = ref(false);
 </script>

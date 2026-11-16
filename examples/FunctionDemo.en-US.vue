@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+
 import { openDialog } from '@uilo/kit-dialog';
 
 const open = (): void => {
@@ -12,5 +14,5 @@ const open = (): void => {
 </script>
 
 <template>
-  <button type="button" @click="open">Open dialog</button>
+  <UButton variant="primary" @click="open">Open dialog</UButton>
 </template>

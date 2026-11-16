@@ -14,5 +14,11 @@
   "slots.footer": "Footer actions.",
   "examples.BasicDemo": "Basic usage",
   "examples.FunctionDemo": "Function call",
-  "props.appendTo": "Mount target; defaults to the global overlay container."
+  "props.appendTo": "Mount target; defaults to the global overlay container.",
+  "props.closable": "Show the close button in the header.",
+  "props.lockScroll": "Lock page scroll while open.",
+  "props.trapFocus": "Trap focus inside the dialog.",
+  "props.beforeClose": "Intercept closing; return false to keep it open.",
+  "props.inline": "Render inline in the document flow for docs or previews.",
+  "events.closed": "Emitted after the leave transition."
 }

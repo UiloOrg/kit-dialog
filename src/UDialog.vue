@@ -1,132 +1,79 @@
 <script setup lang="ts">
-import { useComponentSize } from '@uilo/kit-config';
-import { resolveOverlayContainer } from '@uilo/kit-overlay';
+import { useUiloLocale } from '@uilo/kit-config';
+import { UPopup } from '@uilo/kit-popup';
 import { useId } from '@uilo/kit-use-id';
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 
 import type { Emits, Props, Slots } from './dialog.types';
 
-const props = withDefaults(defineProps<Props>(), {
+withDefaults(defineProps<Props>(), {
   title: '',
   label: '',
+  size: 'md',
   closeOnBackdrop: true,
   closeOnEscape: true,
+  closable: true,
+  lockScroll: true,
+  trapFocus: true,
+  inline: false,
 });
 const emit = defineEmits<Emits>();
-const to = computed(() => resolveOverlayContainer('dialog', props.appendTo));
-const size = useComponentSize(props, ['sm', 'md', 'lg']);
+const { locale } = useUiloLocale();
 defineSlots<Slots>();
 
 const titleId = useId('u-dialog-title');
-const panel = ref<HTMLElement | null>(null);
-let restoreTarget: HTMLElement | null = null;
 
-const close = (): void => {
+const requestClose = (): void => {
   emit('update:open', false);
-  emit('close');
 };
-
-const onBackdrop = (): void => {
-  if (props.closeOnBackdrop) close();
-};
-
-const onKeydown = (event: KeyboardEvent): void => {
-  if (event.key !== 'Escape' || !props.closeOnEscape) return;
-  event.stopPropagation();
-  close();
-};
-
-watch(
-  () => props.open,
-  async (open) => {
-    if (typeof document === 'undefined') return;
-    if (open) {
-      restoreTarget = document.activeElement as HTMLElement | null;
-      document.addEventListener('keydown', onKeydown);
-      await nextTick();
-      panel.value?.focus();
-    } else {
-      document.removeEventListener('keydown', onKeydown);
-      restoreTarget?.focus?.();
-      restoreTarget = null;
-    }
-  },
-  { immediate: true },
-);
-
-onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
 </script>
 
 <template>
-  <Teleport :to="to">
-    <Transition name="u-dialog">
-      <div v-if="open" class="u-dialog" @mousedown.self="onBackdrop">
-        <section
-          ref="panel"
-          class="u-dialog__panel"
-          :class="`u-dialog__panel--${size}`"
-          role="dialog"
-          aria-modal="true"
-          :aria-labelledby="title ? titleId : undefined"
-          :aria-label="title ? undefined : label || undefined"
-          tabindex="-1"
-        >
-          <header v-if="title || $slots.header" class="u-dialog__header">
-            <slot name="header">
-              <h2 :id="titleId" class="u-dialog__title">{{ title }}</h2>
-            </slot>
-          </header>
-          <div class="u-dialog__body"><slot /></div>
-          <footer v-if="$slots.footer" class="u-dialog__footer"><slot name="footer" /></footer>
-        </section>
-      </div>
-    </Transition>
-  </Teleport>
+  <UPopup
+    :open="open"
+    :append-to="appendTo"
+    position="center"
+    :size="size ?? 'md'"
+    :close-on-backdrop="closeOnBackdrop ?? true"
+    :close-on-escape="closeOnEscape ?? true"
+    :lock-scroll="lockScroll ?? true"
+    :trap-focus="trapFocus ?? true"
+    :before-close="beforeClose"
+    :inline="inline ?? false"
+    :label="label"
+    :labelledby="title ? titleId : undefined"
+    panel-class="u-dialog u-dialog__panel"
+    @update:open="emit('update:open', $event)"
+    @close="emit('close')"
+    @closed="emit('closed')"
+  >
+    <header v-if="title || $slots.header || closable" class="u-dialog__header">
+      <slot name="header">
+        <h2 :id="titleId" class="u-dialog__title">{{ title }}</h2>
+      </slot>
+      <button
+        v-if="closable"
+        type="button"
+        class="u-dialog__close"
+        :aria-label="locale.common.close"
+        @click="requestClose"
+      >
+        ×
+      </button>
+    </header>
+    <div class="u-dialog__body"><slot /></div>
+    <footer v-if="$slots.footer" class="u-dialog__footer"><slot name="footer" /></footer>
+  </UPopup>
 </template>
 
 <style scoped>
-.u-dialog {
-  position: fixed;
-  z-index: var(--uilo-z-modal, 1000);
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--uilo-space-4);
-  background: var(--uilo-color-bg-overlay);
-}
-
 .u-dialog__panel {
-  display: flex;
-  flex-direction: column;
   gap: var(--uilo-space-4);
-  max-height: calc(100vh - var(--uilo-space-8));
   padding: var(--uilo-space-6);
-  overflow-y: auto;
-  border: 1px solid var(--uilo-color-border-default);
-  border-radius: var(--uilo-radius-lg);
-  background: var(--uilo-color-bg-surface);
-  box-shadow: var(--uilo-shadow-lg);
-  color: var(--uilo-color-text-primary);
-  font-family: var(--uilo-font-sans);
-  outline: none;
-}
-
-.u-dialog__panel--sm {
-  width: min(360px, 100%);
-}
-
-.u-dialog__panel--md {
-  width: min(480px, 100%);
-}
-
-.u-dialog__panel--lg {
-  width: min(640px, 100%);
 }
 
 .u-dialog__header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--uilo-space-3);
 }
@@ -135,45 +82,44 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown));
   margin: 0;
   font-size: var(--uilo-font-size-16);
   font-weight: var(--uilo-font-weight-semibold);
+  line-height: var(--uilo-line-height-snug);
+}
+
+.u-dialog__close {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: calc(-1 * var(--uilo-space-1)) calc(-1 * var(--uilo-space-1)) 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--uilo-radius-sm);
+  background: transparent;
+  color: var(--uilo-color-text-secondary);
+  cursor: pointer;
+  font-size: var(--uilo-font-size-18);
+  line-height: var(--uilo-line-height-none);
+}
+
+.u-dialog__close:hover {
+  background: var(--uilo-color-bg-accent);
+  color: var(--uilo-color-text-primary);
+}
+
+.u-dialog__close:focus-visible {
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
+  outline-offset: var(--uilo-focus-ring-offset);
 }
 
 .u-dialog__body {
-  min-width: 0;
-  font-size: var(--uilo-font-size-13);
-  line-height: var(--uilo-line-height-body);
+  color: var(--uilo-color-text-primary);
+  font-size: var(--uilo-font-size-14);
+  line-height: var(--uilo-line-height-normal);
 }
 
 .u-dialog__footer {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
   gap: var(--uilo-space-2);
-}
-
-.u-dialog-enter-active,
-.u-dialog-leave-active {
-  transition: opacity 0.16s ease;
-}
-
-.u-dialog-enter-from,
-.u-dialog-leave-to {
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .u-dialog-enter-active,
-  .u-dialog-leave-active {
-    transition: none;
-  }
-}
-
-@media (width <= 480px) {
-  .u-dialog {
-    padding: var(--uilo-space-2);
-  }
-
-  .u-dialog__panel {
-    width: 100%;
-    padding: var(--uilo-space-4);
-  }
 }
 </style>

@@ -6,6 +6,7 @@ import { alert, confirm, openDialog } from '../src';
 import UDialog from '../src/UDialog.vue';
 
 const options = { global: { stubs: { teleport: true } } };
+const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 describe('UDialog', () => {
   it('打开时渲染标题与插槽内容', () => {
@@ -27,7 +28,7 @@ describe('UDialog', () => {
 
   it('点击遮罩、按 Esc 都会请求关闭', async () => {
     const wrapper = mount(UDialog, { ...options, props: { open: true, title: '标题' } });
-    await wrapper.find('.u-dialog').trigger('mousedown');
+    await wrapper.find('.u-popup__mask').trigger('click');
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     await wrapper.vm.$nextTick();
     const events = wrapper.emitted('update:open') ?? [];
@@ -40,7 +41,7 @@ describe('UDialog', () => {
       ...options,
       props: { open: true, title: '标题', closeOnBackdrop: false, closeOnEscape: false },
     });
-    await wrapper.find('.u-dialog').trigger('mousedown');
+    await wrapper.find('.u-popup__mask').trigger('click');
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     await wrapper.vm.$nextTick();
     expect(wrapper.emitted('update:open')).toBeUndefined();
@@ -56,6 +57,7 @@ describe('openDialog', () => {
     expect(target.querySelector('.u-dialog')).not.toBeNull();
     handle.close();
     await nextTick();
+    await flush();
     expect(target.querySelector('.u-dialog')).toBeNull();
   });
 });
@@ -116,5 +118,14 @@ describe('openDialog options', () => {
     );
     button!.click();
     await expect(promise).resolves.toBe(false);
+  });
+});
+
+describe('inline 预览', () => {
+  it('内联渲染在文档流中而非 body', () => {
+    const wrapper = mount(UDialog, { props: { inline: true, open: false, title: '标题' } });
+    expect(wrapper.find('.u-popup.is-inline').exists()).toBe(true);
+    expect(document.body.querySelector('.u-dialog')).toBeNull();
+    wrapper.unmount();
   });
 });

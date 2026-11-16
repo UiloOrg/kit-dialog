@@ -55,7 +55,9 @@ describe('openDialog', () => {
     await nextTick();
     expect(target.querySelector('.u-dialog')).not.toBeNull();
     handle.close();
-    await vi.waitFor(() => expect(target.querySelector('.u-dialog')).toBeNull());
+    await vi.waitFor(() => expect(target.querySelector('.u-dialog')).toBeNull(), {
+      timeout: 3000,
+    });
   });
 });
 

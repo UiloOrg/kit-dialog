@@ -63,7 +63,7 @@
     "playwright": "^1.65.1"
   },
   "dependencies": {
-    "@uilo/kit-config": "^0.1.0",
+    "@uilo/kit-config": "^0.1.1",
     "@uilo/kit-overlay": "^0.1.0",
     "@uilo/kit-popup": "^0.1.0",
     "@uilo/kit-use-id": "^0.1.0"

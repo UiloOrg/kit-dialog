@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { useUiloLocale } from '@uilo/kit-config';
-import { UPopup } from '@uilo/kit-popup';
+import { UPopup, type PopupExpose, type PopupProps } from '@uilo/kit-popup';
 import { useId } from '@uilo/kit-use-id';
+import { computed, ref } from 'vue';
+
+import { mergeSubEvents, mergeSubProps } from './sub-components';
 
 import type { Emits, Props, Slots } from './dialog.types';
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   title: '',
   label: '',
   size: 'md',
@@ -15,37 +18,74 @@ withDefaults(defineProps<Props>(), {
   lockScroll: true,
   trapFocus: true,
   inline: false,
+  subComponents: () => ({}),
 });
 const emit = defineEmits<Emits>();
 const { locale } = useUiloLocale();
 defineSlots<Slots>();
 
 const titleId = useId('u-dialog-title');
+const popupRef = ref<PopupExpose | null>(null);
+
+const popupProps = computed<PopupProps>(() => {
+  const inner = props.subComponents?.popup;
+  const { panelClass, ...rest } = inner?.props ?? {};
+  const own: PopupProps = {
+    open: props.open,
+    appendTo: props.appendTo,
+    position: 'center',
+    size: props.size ?? 'md',
+    closeOnBackdrop: props.closeOnBackdrop ?? true,
+    closeOnEscape: props.closeOnEscape ?? true,
+    lockScroll: props.lockScroll ?? true,
+    trapFocus: props.trapFocus ?? true,
+    beforeClose: props.beforeClose,
+    inline: props.inline ?? false,
+    label: props.label,
+    labelledby: props.title ? titleId : undefined,
+  };
+  const merged = mergeSubProps(rest, own, [
+    'open',
+    'appendTo',
+    'position',
+    'size',
+    'inline',
+    'label',
+    'labelledby',
+    'beforeClose',
+  ]);
+  return {
+    ...merged,
+    panelClass: ['u-dialog u-dialog__panel', panelClass].filter(Boolean).join(' '),
+  };
+});
+
+const popupEvents = computed(() =>
+  mergeSubEvents(props.subComponents?.popup?.events, {
+    'update:open': (open: boolean) => emit('update:open', open),
+    close: () => emit('close'),
+    closed: () => emit('closed'),
+  }),
+);
 
 const requestClose = (): void => {
-  emit('update:open', false);
+  if (popupRef.value) popupRef.value.requestClose();
+  else emit('update:open', false);
 };
+
+defineExpose({
+  get root(): HTMLElement | null {
+    return popupRef.value?.root ?? null;
+  },
+  get subComponents() {
+    return { popup: popupRef.value };
+  },
+  requestClose,
+});
 </script>
 
 <template>
-  <UPopup
-    :open="open"
-    :append-to="appendTo"
-    position="center"
-    :size="size ?? 'md'"
-    :close-on-backdrop="closeOnBackdrop ?? true"
-    :close-on-escape="closeOnEscape ?? true"
-    :lock-scroll="lockScroll ?? true"
-    :trap-focus="trapFocus ?? true"
-    :before-close="beforeClose"
-    :inline="inline ?? false"
-    :label="label"
-    :labelledby="title ? titleId : undefined"
-    panel-class="u-dialog u-dialog__panel"
-    @update:open="emit('update:open', $event)"
-    @close="emit('close')"
-    @closed="emit('closed')"
-  >
+  <UPopup ref="popupRef" v-bind="popupProps" v-on="popupEvents">
     <header v-if="title || $slots.header || closable" class="u-dialog__header">
       <slot name="header">
         <h2 :id="titleId" class="u-dialog__title">{{ title }}</h2>

@@ -27,7 +27,7 @@ describe('UDialog', () => {
 
   it('点击遮罩、按 Esc 都会请求关闭', async () => {
     const wrapper = mount(UDialog, { ...options, props: { open: true, title: '标题' } });
-    await wrapper.find('.u-popup__mask').trigger('click');
+    await wrapper.find('.u-mask').trigger('click');
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     await wrapper.vm.$nextTick();
     const events = wrapper.emitted('update:open') ?? [];
@@ -40,7 +40,7 @@ describe('UDialog', () => {
       ...options,
       props: { open: true, title: '标题', closeOnBackdrop: false, closeOnEscape: false },
     });
-    await wrapper.find('.u-popup__mask').trigger('click');
+    await wrapper.find('.u-mask').trigger('click');
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     await wrapper.vm.$nextTick();
     expect(wrapper.emitted('update:open')).toBeUndefined();
@@ -130,5 +130,37 @@ describe('inline 预览', () => {
     expect(wrapper.find('.u-popup.is-inline').exists()).toBe(true);
     expect(document.body.querySelector('.u-dialog')).toBeNull();
     wrapper.unmount();
+  });
+});
+
+describe('UDialog subComponents API', () => {
+  it('subComponents 配置内部弹层与事件，ref 暴露 popup', async () => {
+    const onClose = vi.fn();
+    const wrapper = mount(UDialog, {
+      ...options,
+      props: {
+        open: true,
+        title: '标题',
+        subComponents: {
+          popup: {
+            props: { width: 640, panelClass: 'custom-dialog-panel' },
+            events: { close: onClose },
+          },
+        },
+      },
+    });
+    const panel = wrapper.find('.u-popup__panel').element as HTMLElement;
+    expect(panel.style.width).toBe('640px');
+    expect(panel.classList.contains('custom-dialog-panel')).toBe(true);
+
+    await wrapper.find('.u-mask').trigger('click');
+    await vi.waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
+
+    const exposed = wrapper.vm as unknown as {
+      subComponents: { popup: { requestClose: () => void } | null };
+    };
+    expect(exposed.subComponents.popup).toBeTruthy();
+    exposed.subComponents.popup?.requestClose();
+    expect(wrapper.emitted('update:open')).toBeTruthy();
   });
 });

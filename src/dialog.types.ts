@@ -1,4 +1,20 @@
+import type { EventHandlers } from './sub-components';
 import type { OverlayTarget } from '@uilo/kit-overlay';
+import type { PopupEmits, PopupExpose, PopupProps } from '@uilo/kit-popup';
+
+/** 内部弹层配置。 */
+export interface DialogPopupPart {
+  /** 弹层 props。 */
+  props?: Partial<PopupProps>;
+  /** 弹层事件。 */
+  events?: EventHandlers<PopupEmits>;
+}
+
+/** 内部组件配置。 */
+export interface SubComponents {
+  /** 内部弹层。 */
+  popup?: DialogPopupPart;
+}
 
 /** 对话框属性。 */
 export interface Props {
@@ -49,6 +65,8 @@ export interface Props {
    * @default false
    */
   inline?: boolean;
+  /** 内部组件配置。 */
+  subComponents?: SubComponents;
 }
 
 /** 对话框事件。 */
@@ -69,4 +87,14 @@ export interface Slots {
   default: () => unknown;
   /** 底部操作。 */
   footer: () => unknown;
+}
+
+/** 对话框暴露。 */
+export interface Expose {
+  /** 弹层根元素。 */
+  root: HTMLElement | null;
+  /** 内部组件实例。 */
+  subComponents: { popup: PopupExpose | null };
+  /** 请求关闭。 */
+  requestClose: () => void;
 }

@@ -1,11 +1,19 @@
 export { default as UDialog } from './UDialog.vue';
 export type {
   Emits as DialogEmits,
+  Expose as DialogExpose,
+  DialogPopupPart,
+  SubComponents as DialogSubComponents,
   Props as DialogProps,
   Slots as DialogSlots,
 } from './dialog.types';
 
-import { openOverlay, type OverlayHandle, type OverlayTarget } from '@uilo/kit-overlay';
+import {
+  openImperative,
+  resolveOverlayContainer,
+  type ImperativeHandle,
+  type OverlayTarget,
+} from '@uilo/kit-overlay';
 import { h, type VNodeChild } from 'vue';
 
 import UDialog from './UDialog.vue';
@@ -112,7 +120,7 @@ const createFooter =
 /** 函数式打开对话框，返回控制句柄。 */
 export const openDialog = (
   options?: DialogOptions | string,
-): OverlayHandle<Record<string, unknown>> => {
+): ImperativeHandle<Record<string, unknown>> => {
   const {
     message,
     props,
@@ -149,10 +157,9 @@ export const openDialog = (
     ...((showConfirm || showCancel) && !slots?.footer ? { footer } : {}),
   };
 
-  const handle = openOverlay({
+  const handle = openImperative({
     component: UDialog,
-    kind: 'dialog',
-    appendTo,
+    container: resolveOverlayContainer('dialog', appendTo),
     props: { ...rest, appendTo, ...props, open: true },
     events,
     slots: mergedSlots,

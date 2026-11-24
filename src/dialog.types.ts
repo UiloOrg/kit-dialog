@@ -27,7 +27,7 @@ export interface Props {
   /** 无标题时的无障碍名称。 */
   label?: string;
   /**
-   * 尺寸。
+   * 尺寸档位；未传入时跟随全局配置，未配置回退 md。
    * @default 'md'
    */
   size?: 'sm' | 'md' | 'lg';

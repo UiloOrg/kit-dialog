@@ -1,6 +1,6 @@
-import type { EventHandlers } from './sub-components';
 import type { OverlayTarget } from '@uilo/kit-overlay';
 import type { PopupEmits, PopupExpose, PopupProps } from '@uilo/kit-popup';
+import type { EventHandlers } from '@uilo/kit-sub-components';
 
 /** 内部弹层配置。 */
 export interface DialogPopupPart {

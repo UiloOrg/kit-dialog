@@ -66,9 +66,10 @@
     "@uilo/kit-config": "^0.1.1",
     "@uilo/kit-overlay": "^0.1.0",
     "@uilo/kit-popup": "^0.1.0",
-    "@uilo/kit-use-id": "^0.1.0",
+    "@uilo/kit-style": "^0.1.0",
+    "@uilo/kit-sub-components": "^0.1.0",
     "@uilo/kit-tokens": "^0.1.1",
-    "@uilo/kit-style": "^0.1.0"
+    "@uilo/kit-use-id": "^0.1.0"
   },
   "simple-git-hooks": {
     "pre-commit": "pnpm exec lint-staged"

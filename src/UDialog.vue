@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useUiloLocale } from '@uilo/kit-config';
+import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
 import { UPopup, type PopupExpose, type PopupProps } from '@uilo/kit-popup';
 import { useId } from '@uilo/kit-use-id';
 import { computed, ref } from 'vue';
@@ -11,7 +11,6 @@ import type { Emits, Props, Slots } from './dialog.types';
 const props = withDefaults(defineProps<Props>(), {
   title: '',
   label: '',
-  size: 'md',
   closeOnBackdrop: true,
   closeOnEscape: true,
   closable: true,
@@ -22,6 +21,7 @@ const props = withDefaults(defineProps<Props>(), {
 });
 const emit = defineEmits<Emits>();
 const { locale } = useUiloLocale();
+const size = useComponentSize(props, ['sm', 'md', 'lg']);
 defineSlots<Slots>();
 
 const titleId = useId('u-dialog-title');
@@ -34,7 +34,7 @@ const popupProps = computed<PopupProps>(() => {
     open: props.open,
     appendTo: props.appendTo,
     position: 'center',
-    size: props.size ?? 'md',
+    size: size.value,
     closeOnBackdrop: props.closeOnBackdrop ?? true,
     closeOnEscape: props.closeOnEscape ?? true,
     lockScroll: props.lockScroll ?? true,

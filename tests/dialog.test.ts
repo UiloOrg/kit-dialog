@@ -1,3 +1,5 @@
+import { UiloConfigProvider } from '@uilo/kit-config';
+import { h } from 'vue';
 import { mount } from '@vue/test-utils';
 import { nextTick } from 'vue';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -162,5 +164,14 @@ describe('UDialog subComponents API', () => {
     expect(exposed.subComponents.popup).toBeTruthy();
     exposed.subComponents.popup?.requestClose();
     expect(wrapper.emitted('update:open')).toBeTruthy();
+  });
+
+  it('未显式传 size 时跟随全局配置', () => {
+    const wrapper = mount(UiloConfigProvider, {
+      ...options,
+      props: { config: { size: 'lg' } },
+      slots: { default: () => h(UDialog, { open: true, title: '标题' }) },
+    });
+    expect(wrapper.find('.u-popup__panel--lg').exists()).toBe(true);
   });
 });

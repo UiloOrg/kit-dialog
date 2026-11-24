@@ -1,6 +1,8 @@
 # UDialog 对话框
 
-> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+简体中文 | [English](https://github.com/UiloOrg/kit-dialog/blob/main/README.en.md)
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
 模态对话框，支持尺寸、遮罩与 Esc 关闭、焦点管理以及头/脚插槽。
 
@@ -49,21 +51,21 @@ const open = ref(false);
 
 ### 属性
 
-| 属性               | 类型            | 默认值            | 说明                                       |
-| ------------------ | --------------- | ----------------- | ------------------------------------------ |
-| `open`             | `boolean`       | `—`               | 是否打开。                                 |
-| `appendTo?`        | `OverlayTarget` | `—`               | 挂载位置；默认使用全局 overlay 容器。      |
-| `title?`           | `string`        | `—`               | 标题。                                     |
-| `label?`           | `string`        | `—`               | 无标题时的无障碍名称。                     |
-| `size?`            | `'sm'           | 'md'              | 'lg'`                                      | `'md'`                            | 尺寸。 |
-| `closeOnBackdrop?` | `boolean`       | `true`            | 点击遮罩关闭。                             |
-| `closeOnEscape?`   | `boolean`       | `true`            | 按 Esc 关闭。                              |
-| `closable?`        | `boolean`       | `true`            | 是否显示右上角关闭按钮。                   |
-| `lockScroll?`      | `boolean`       | `true`            | 打开时锁定页面滚动。                       |
-| `trapFocus?`       | `boolean`       | `true`            | 焦点限制在对话框内。                       |
-| `beforeClose?`     | `() => boolean  | Promise<boolean>` | `—`                                        | 关闭前拦截；返回 false 阻止关闭。 |
-| `inline?`          | `boolean`       | `false`           | 内联渲染在文档流中，用于文档或嵌入式预览。 |
-| `subComponents?`   | `SubComponents` | `—`               | 内部组件配置。                             |
+| 属性               | 类型                                | 默认值  | 说明                                            |
+| ------------------ | ----------------------------------- | ------- | ----------------------------------------------- |
+| `open`             | `boolean`                           | `—`     | 是否打开。                                      |
+| `appendTo?`        | `OverlayTarget`                     | `—`     | 挂载位置；默认使用全局 overlay 容器。           |
+| `title?`           | `string`                            | `—`     | 标题。                                          |
+| `label?`           | `string`                            | `—`     | 无标题时的无障碍名称。                          |
+| `size?`            | `'sm' \| 'md' \| 'lg'`              | `'md'`  | 尺寸档位；未传入时跟随全局配置，未配置回退 md。 |
+| `closeOnBackdrop?` | `boolean`                           | `true`  | 点击遮罩关闭。                                  |
+| `closeOnEscape?`   | `boolean`                           | `true`  | 按 Esc 关闭。                                   |
+| `closable?`        | `boolean`                           | `true`  | 是否显示右上角关闭按钮。                        |
+| `lockScroll?`      | `boolean`                           | `true`  | 打开时锁定页面滚动。                            |
+| `trapFocus?`       | `boolean`                           | `true`  | 焦点限制在对话框内。                            |
+| `beforeClose?`     | `() => boolean \| Promise<boolean>` | `—`     | 关闭前拦截；返回 false 阻止关闭。               |
+| `inline?`          | `boolean`                           | `false` | 内联渲染在文档流中，用于文档或嵌入式预览。      |
+| `subComponents?`   | `SubComponents`                     | `—`     | 内部组件配置。                                  |
 
 ### 事件
 
@@ -72,6 +74,14 @@ const open = ref(false);
 | `update:open` | `[open: boolean]` | 请求切换打开状态。 |
 | `close`       | `[]`              | 请求关闭。         |
 | `closed`      | `[]`              | 离场动画结束。     |
+
+### 实例方法
+
+| 方法            | 类型                             | 说明           |
+| --------------- | -------------------------------- | -------------- |
+| `root`          | `HTMLElement \| null`            | 弹层根元素。   |
+| `subComponents` | `{ popup: PopupExpose \| null }` | 内部组件实例。 |
+| `requestClose`  | `() => void`                     | 请求关闭。     |
 
 ### 插槽
 
@@ -99,13 +109,3 @@ const open = ref(false);
 | --------- | --------------------------- | ------ | ------------ |
 | `props?`  | `Partial<PopupProps>`       | `—`    | 弹层 props。 |
 | `events?` | `EventHandlers<PopupEmits>` | `—`    | 弹层事件。   |
-
-#### `EventHandlers`
-
-内部组件事件处理器映射。
-
-```ts
-{
-  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
-}
-```

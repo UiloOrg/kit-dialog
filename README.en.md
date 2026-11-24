@@ -1,6 +1,8 @@
 # UDialog Dialog
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-dialog/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Modal dialog with sizes, backdrop and Escape dismissal, focus management and header/footer slots.
 
@@ -49,21 +51,21 @@ const open = ref(false);
 
 ### Props
 
-| Prop               | Type            | Default           | Description                                              |
-| ------------------ | --------------- | ----------------- | -------------------------------------------------------- |
-| `open`             | `boolean`       | `—`               | Whether the dialog is open.                              |
-| `appendTo?`        | `OverlayTarget` | `—`               | Mount target; defaults to the global overlay container.  |
-| `title?`           | `string`        | `—`               | Dialog title.                                            |
-| `label?`           | `string`        | `—`               | Accessible name when no title is provided.               |
-| `size?`            | `'sm'           | 'md'              | 'lg'`                                                    | `'md'`                                           | Panel width. |
-| `closeOnBackdrop?` | `boolean`       | `true`            | Close when the backdrop is clicked.                      |
-| `closeOnEscape?`   | `boolean`       | `true`            | Close on Escape.                                         |
-| `closable?`        | `boolean`       | `true`            | Show the close button in the header.                     |
-| `lockScroll?`      | `boolean`       | `true`            | Lock page scroll while open.                             |
-| `trapFocus?`       | `boolean`       | `true`            | Trap focus inside the dialog.                            |
-| `beforeClose?`     | `() => boolean  | Promise<boolean>` | `—`                                                      | Intercept closing; return false to keep it open. |
-| `inline?`          | `boolean`       | `false`           | Render inline in the document flow for docs or previews. |
-| `subComponents?`   | `SubComponents` | `—`               | —                                                        |
+| Prop               | Type                                | Default | Description                                              |
+| ------------------ | ----------------------------------- | ------- | -------------------------------------------------------- |
+| `open`             | `boolean`                           | `—`     | Whether the dialog is open.                              |
+| `appendTo?`        | `OverlayTarget`                     | `—`     | Mount target; defaults to the global overlay container.  |
+| `title?`           | `string`                            | `—`     | Dialog title.                                            |
+| `label?`           | `string`                            | `—`     | Accessible name when no title is provided.               |
+| `size?`            | `'sm' \| 'md' \| 'lg'`              | `'md'`  | Panel size; falls back to the global config, then md.    |
+| `closeOnBackdrop?` | `boolean`                           | `true`  | Close when the backdrop is clicked.                      |
+| `closeOnEscape?`   | `boolean`                           | `true`  | Close on Escape.                                         |
+| `closable?`        | `boolean`                           | `true`  | Show the close button in the header.                     |
+| `lockScroll?`      | `boolean`                           | `true`  | Lock page scroll while open.                             |
+| `trapFocus?`       | `boolean`                           | `true`  | Trap focus inside the dialog.                            |
+| `beforeClose?`     | `() => boolean \| Promise<boolean>` | `—`     | Intercept closing; return false to keep it open.         |
+| `inline?`          | `boolean`                           | `false` | Render inline in the document flow for docs or previews. |
+| `subComponents?`   | `SubComponents`                     | `—`     | Subcomponent configuration.                              |
 
 ### Events
 
@@ -72,6 +74,14 @@ const open = ref(false);
 | `update:open` | `[open: boolean]` | Requested open state change.        |
 | `close`       | `[]`              | Emitted when the dialog closes.     |
 | `closed`      | `[]`              | Emitted after the leave transition. |
+
+### Exposed API
+
+| Method          | Type                             | Description |
+| --------------- | -------------------------------- | ----------- |
+| `root`          | `HTMLElement \| null`            | —           |
+| `subComponents` | `{ popup: PopupExpose \| null }` | —           |
+| `requestClose`  | `() => void`                     | —           |
 
 ### Slots
 
@@ -99,13 +109,3 @@ const open = ref(false);
 | --------- | --------------------------- | ------- | ------------ |
 | `props?`  | `Partial<PopupProps>`       | `—`     | 弹层 props。 |
 | `events?` | `EventHandlers<PopupEmits>` | `—`     | 弹层事件。   |
-
-#### `EventHandlers`
-
-内部组件事件处理器映射。
-
-```ts
-{
-  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
-}
-```

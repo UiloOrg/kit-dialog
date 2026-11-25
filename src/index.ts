@@ -6,7 +6,7 @@ export type {
   SubComponents as DialogSubComponents,
   Props as DialogProps,
   Slots as DialogSlots,
-} from './dialog.types';
+} from './UDialog.vue';
 
 import {
   openImperative,
@@ -18,7 +18,7 @@ import { h, type VNodeChild } from 'vue';
 
 import UDialog from './UDialog.vue';
 
-import type { Props } from './dialog.types';
+import type { Props } from './UDialog.vue';
 
 /** 弹窗内容：字符串或渲染函数。 */
 export type DialogMessage = string | (() => VNodeChild);

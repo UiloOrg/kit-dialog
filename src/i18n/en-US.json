@@ -21,7 +21,7 @@
   "props.beforeClose": "Intercept closing; return false to keep it open.",
   "props.inline": "Render inline in the document flow for docs or previews.",
   "events.closed": "Emitted after the leave transition.",
-  "examples.FeaturesDemo": "Mask and closing",
+  "examples.FeaturesDemo": "Backdrop and close control",
   "examples.InnerDemo": "Inner popup",
   "props.subComponents": "Subcomponent configuration."
 }

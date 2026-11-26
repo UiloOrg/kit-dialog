@@ -105,7 +105,7 @@ import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
 import { UPopup } from '@uilo/kit-popup';
 import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
 import { useId } from '@uilo/kit-use-id';
-import { computed, ref } from 'vue';
+import { computed, ref, useSlots } from 'vue';
 
 import type { EventHandlers } from '@uilo/kit-sub-components';
 
@@ -122,10 +122,12 @@ const props = withDefaults(defineProps<Props>(), {
 });
 const emit = defineEmits<Emits>();
 const { locale } = useUiloLocale();
+const slots = useSlots();
 const size = useComponentSize(props, ['sm', 'md', 'lg']);
 defineSlots<Slots>();
 
 const titleId = useId('u-dialog-title');
+const soloHeader = computed(() => props.closable && !props.title && !slots.header);
 const popupRef = ref<PopupExpose | null>(null);
 
 const popupProps = computed<PopupProps>(() => {
@@ -148,7 +150,13 @@ const popupProps = computed<PopupProps>(() => {
   const merged = mergeSubProps(rest, own);
   return {
     ...merged,
-    panelClass: ['u-dialog u-dialog__panel', panelClass].filter(Boolean).join(' '),
+    panelClass: [
+      'u-dialog u-dialog__panel',
+      soloHeader.value ? 'u-dialog__panel--solo' : '',
+      panelClass,
+    ]
+      .filter(Boolean)
+      .join(' '),
   };
 });
 
@@ -189,7 +197,9 @@ defineExpose({
         :aria-label="locale.common.close"
         @click="requestClose"
       >
-        ×
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
       </button>
     </header>
     <div class="u-dialog__body"><slot /></div>
@@ -199,41 +209,59 @@ defineExpose({
 
 <style scoped>
 .u-dialog__panel {
-  gap: var(--uilo-space-4);
-  padding: var(--uilo-space-6);
+  overflow: hidden;
+  padding: 0;
 }
 
 .u-dialog__header {
   display: flex;
-  align-items: flex-start;
+  flex: none;
+  align-items: center;
   justify-content: space-between;
   gap: var(--uilo-space-3);
+  padding: var(--uilo-space-4) var(--uilo-space-6);
+  border-bottom: 1px solid var(--uilo-color-border-subtle);
 }
 
 .u-dialog__title {
   margin: 0;
-  font-size: var(--uilo-font-size-16);
+  font-size: var(--uilo-font-size-18);
   font-weight: var(--uilo-font-weight-semibold);
+  letter-spacing: -0.01em;
   line-height: var(--uilo-line-height-snug);
 }
 
 .u-dialog__close {
+  display: inline-flex;
   flex: none;
-  width: 24px;
-  height: 24px;
-  margin: calc(-1 * var(--uilo-space-1)) calc(-1 * var(--uilo-space-1)) 0 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: 0;
-  border-radius: var(--uilo-radius-sm);
+  border-radius: var(--uilo-radius-full);
   background: transparent;
   color: var(--uilo-color-text-secondary);
   cursor: pointer;
-  font-size: var(--uilo-font-size-18);
   line-height: var(--uilo-line-height-none);
+  transition: background var(--uilo-duration-fast) var(--uilo-ease-out);
+}
+
+.u-dialog__close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.u-dialog__close path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 2;
 }
 
 .u-dialog__close:hover {
-  background: var(--uilo-color-bg-accent);
+  background: var(--uilo-color-bg-subtle);
   color: var(--uilo-color-text-primary);
 }
 
@@ -243,15 +271,38 @@ defineExpose({
 }
 
 .u-dialog__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--uilo-space-4);
+  min-height: 0;
+  overflow: auto;
+  padding: var(--uilo-space-6);
   color: var(--uilo-color-text-primary);
   font-size: var(--uilo-font-size-14);
-  line-height: var(--uilo-line-height-normal);
+  line-height: var(--uilo-line-height-body);
 }
 
 .u-dialog__footer {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: flex-end;
   gap: var(--uilo-space-2);
+  padding: var(--uilo-space-4) var(--uilo-space-6);
+  border-top: 1px solid var(--uilo-color-border-subtle);
+  background: var(--uilo-color-bg-subtle);
+}
+
+.u-dialog__panel--solo .u-dialog__header {
+  position: absolute;
+  top: var(--uilo-space-3);
+  right: var(--uilo-space-3);
+  padding: 0;
+  border: 0;
+}
+
+.u-dialog__panel--solo .u-dialog__body {
+  padding-top: calc(var(--uilo-space-6) + var(--uilo-space-4));
 }
 </style>

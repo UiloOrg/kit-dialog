@@ -8,12 +8,111 @@ const open = ref(false);
 </script>
 
 <template>
-  <UButton variant="primary" @click="open = true">打开对话框</UButton>
-  <UDialog v-model:open="open" title="安装应用" label="安装应用">
-    将从市场安装所选应用，安装完成后可在应用列表启动。
-    <template #footer>
-      <UButton size="sm" @click="open = false">取消</UButton>
-      <UButton variant="primary" size="sm" @click="open = false">确认安装</UButton>
-    </template>
-  </UDialog>
+  <div class="dialog-basic">
+    <UButton variant="primary" @click="open = true">安装应用到本机</UButton>
+    <UDialog v-model:open="open" title="安装应用" label="安装应用" size="sm">
+      <div class="app-card">
+        <span class="app-card__mark" aria-hidden="true">UL</span>
+        <div class="app-card__info">
+          <p class="app-card__name">Uilo Launcher 增强包</p>
+          <p class="app-card__meta">v0.2.0 · 24.6 MB · 官方市场</p>
+        </div>
+      </div>
+      <dl class="detail-list">
+        <div>
+          <dt>安装位置</dt>
+          <dd>当前用户目录</dd>
+        </div>
+        <div>
+          <dt>所需权限</dt>
+          <dd>读取应用列表</dd>
+        </div>
+        <div>
+          <dt>自动更新</dt>
+          <dd>仅稳定版</dd>
+        </div>
+      </dl>
+      <p class="notice">安装期间请保持网络连接，完成后可在应用列表启动。</p>
+      <template #footer>
+        <UButton variant="secondary" @click="open = false">取消</UButton>
+        <UButton variant="primary" @click="open = false">安装</UButton>
+      </template>
+    </UDialog>
+  </div>
 </template>
+
+<style scoped>
+.dialog-basic {
+  display: grid;
+  justify-items: start;
+  gap: var(--uilo-space-3);
+}
+
+.app-card {
+  display: flex;
+  gap: var(--uilo-space-3);
+  align-items: center;
+}
+
+.app-card__mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--uilo-radius-md);
+  background: var(--uilo-color-action-primary);
+  color: var(--uilo-color-action-primary-fg);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-semibold);
+}
+
+.app-card__info {
+  display: grid;
+  gap: var(--uilo-space-1);
+}
+
+.app-card__name {
+  margin: 0;
+  font-size: var(--uilo-font-size-14);
+  font-weight: var(--uilo-font-weight-semibold);
+}
+
+.app-card__meta {
+  margin: 0;
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
+
+.detail-list {
+  display: grid;
+  gap: var(--uilo-space-2);
+  margin: 0;
+}
+
+.detail-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--uilo-space-4);
+}
+
+.detail-list dt {
+  color: var(--uilo-color-text-muted);
+}
+
+.detail-list dd {
+  margin: 0;
+  color: var(--uilo-color-text-primary);
+}
+
+.notice {
+  margin: 0;
+  padding: var(--uilo-space-3);
+  border-radius: var(--uilo-radius-md);
+  background: var(--uilo-color-bg-subtle);
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-12);
+  line-height: var(--uilo-line-height-body);
+}
+</style>

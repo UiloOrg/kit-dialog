@@ -57,7 +57,7 @@ const normalize = (options?: DialogOptions | string): DialogOptions => {
 };
 
 const actionStyle = {
-  padding: '6px 16px',
+  padding: 'var(--uilo-space-1) var(--uilo-space-4)',
   border: '1px solid var(--uilo-color-border-default)',
   borderRadius: 'var(--uilo-radius-md)',
   background: 'var(--uilo-color-bg-surface)',
@@ -111,10 +111,11 @@ const createFooter =
   (options: FooterOptions): (() => VNodeChild) =>
   () => {
     if (!options.showConfirm && !options.showCancel) return null;
-    return h('div', { style: { display: 'flex', gap: '8px', justifyContent: 'flex-end' } }, [
-      createCancelAction(options),
-      createConfirmAction(options),
-    ]);
+    return h(
+      'div',
+      { style: { display: 'flex', gap: 'var(--uilo-space-2)', justifyContent: 'flex-end' } },
+      [createCancelAction(options), createConfirmAction(options)],
+    );
   };
 
 /** 函数式打开对话框，返回控制句柄。 */

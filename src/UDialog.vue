@@ -227,7 +227,7 @@ defineExpose({
   margin: 0;
   font-size: var(--uilo-font-size-18);
   font-weight: var(--uilo-font-weight-semibold);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--uilo-letter-spacing-tight);
   line-height: var(--uilo-line-height-snug);
 }
 
@@ -236,8 +236,8 @@ defineExpose({
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: var(--uilo-space-8);
+  height: var(--uilo-space-8);
   padding: 0;
   border: 0;
   border-radius: var(--uilo-radius-full);
@@ -249,8 +249,8 @@ defineExpose({
 }
 
 .u-dialog__close svg {
-  width: 16px;
-  height: 16px;
+  width: var(--uilo-icon-size-16);
+  height: var(--uilo-icon-size-16);
 }
 
 .u-dialog__close path {

@@ -9,6 +9,7 @@ Modal dialog with sizes, backdrop and Escape dismissal, focus management and hea
 - Category：Overlay
 - Since：0.1.0
 - Repository：[UiloOrg/kit-dialog](https://github.com/UiloOrg/kit-dialog)
+- Documentation：[uilo.dev/components/dialog](https://uilo.dev/components/dialog)
 
 ## Install
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-dialog
 ```
 
 ## Usage
+
+```ts
+import { UDialog } from '@uilo/kit-dialog';
+```
+
+## Examples
+
+### Basic usage
 
 ```vue
 <script setup lang="ts">
@@ -141,12 +150,316 @@ const open = ref(false);
 </style>
 ```
 
-## Examples
+### Backdrop and close control
 
-- `BasicDemo.en-US.vue`: Basic usage
-- `FeaturesDemo.en-US.vue`: Backdrop and close control
-- `FunctionDemo.en-US.vue`: Function call
-- `InnerDemo.en-US.vue`: Inner popup
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UDialog, type DialogExpose } from '@uilo/kit-dialog';
+
+const locked = ref(false);
+const guardOpen = ref(false);
+const allowClose = ref(false);
+const noCloseOpen = ref(false);
+const headerOpen = ref(false);
+const dialog = ref<DialogExpose | null>(null);
+const beforeClose = (): boolean => allowClose.value;
+</script>
+
+<template>
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Backdrop and Escape</h3>
+      <UButton @click="locked = true">Open dialog</UButton>
+      <UDialog
+        v-model:open="locked"
+        append-to="body"
+        title="Advanced settings"
+        size="sm"
+        :close-on-backdrop="false"
+        :close-on-escape="false"
+        :lock-scroll="true"
+        :trap-focus="true"
+      >
+        <p class="demo-note">Clicking the backdrop or pressing Escape keeps it open.</p>
+        <template #footer>
+          <UButton variant="secondary" @click="locked = false">Close</UButton>
+        </template>
+      </UDialog>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">Guarded close</h3>
+      <UButton @click="guardOpen = true">Open dialog</UButton>
+      <UDialog
+        ref="dialog"
+        v-model:open="guardOpen"
+        title="Confirm leaving"
+        size="sm"
+        :before-close="beforeClose"
+      >
+        <p class="demo-note">
+          While blocked, the backdrop, Escape and close button all keep it open.
+        </p>
+        <UButton size="sm" variant="secondary" @click="allowClose = !allowClose">
+          Allow closing: {{ allowClose ? 'yes' : 'no' }}
+        </UButton>
+        <template #footer>
+          <UButton size="sm" @click="dialog?.requestClose()">Request close</UButton>
+        </template>
+      </UDialog>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">No close button</h3>
+      <UButton @click="noCloseOpen = true">Open dialog</UButton>
+      <UDialog v-model:open="noCloseOpen" title="Terms update" size="sm" :closable="false">
+        <p class="demo-note">The header hides the close button; actions live in the footer.</p>
+        <template #footer>
+          <UButton variant="secondary" @click="noCloseOpen = false">Later</UButton>
+          <UButton variant="primary" @click="noCloseOpen = false">Agree</UButton>
+        </template>
+      </UDialog>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">Custom header</h3>
+      <UButton @click="headerOpen = true">Open dialog</UButton>
+      <UDialog v-model:open="headerOpen" label="Publish a new release" size="sm">
+        <template #header>
+          <div class="dialog-head">
+            <strong>Publish a new release</strong>
+            <span>v0.2.0 · pending review</span>
+          </div>
+        </template>
+        <p class="demo-note">The header comes from the slot; the close button stays built in.</p>
+        <template #footer>
+          <UButton variant="secondary" @click="headerOpen = false">Cancel</UButton>
+          <UButton variant="primary" @click="headerOpen = false">Submit</UButton>
+        </template>
+      </UDialog>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--uilo-space-6);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.dialog-head {
+  display: grid;
+  gap: var(--uilo-space-1);
+}
+
+.dialog-head span {
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
+
+.demo-note {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+}
+</style>
+```
+
+### Function call
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { openDialog } from '@uilo/kit-dialog';
+
+const result = ref('');
+
+const open = (): void => {
+  openDialog({
+    message: 'Deleting removes build artifacts and history for this project permanently.',
+    props: { title: 'Delete project', label: 'Delete project', size: 'sm' },
+    showCancel: true,
+    showConfirm: true,
+    confirmText: 'Delete',
+    cancelText: 'Cancel',
+    onConfirm: () => (result.value = 'Project deleted'),
+    onCancel: () => (result.value = 'Cancelled'),
+  });
+};
+</script>
+
+<template>
+  <div class="dialog-function">
+    <UButton variant="danger" @click="open">Delete project</UButton>
+    <p v-if="result" class="dialog-function__result">{{ result }}</p>
+  </div>
+</template>
+
+<style scoped>
+.dialog-function {
+  display: grid;
+  justify-items: start;
+  gap: var(--uilo-space-2);
+}
+
+.dialog-function__result {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+}
+</style>
+```
+
+### Inner popup
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UDialog, type DialogExpose } from '@uilo/kit-dialog';
+
+const open = ref(false);
+const dialog = ref<DialogExpose | null>(null);
+const lastEvent = ref('');
+</script>
+
+<template>
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Wide dialog and inner events</h3>
+      <UButton variant="primary" @click="open = true">Open wide dialog</UButton>
+      <UDialog
+        ref="dialog"
+        v-model:open="open"
+        title="Project settings"
+        label="Project settings"
+        :sub-components="{
+          popup: {
+            props: { width: 640 },
+            events: {
+              opened: () => (lastEvent = 'opened'),
+              closed: () => (lastEvent = 'closed'),
+            },
+          },
+        }"
+      >
+        <dl class="settings-grid">
+          <div>
+            <dt>Project</dt>
+            <dd>uilo-stack</dd>
+          </div>
+          <div>
+            <dt>Visibility</dt>
+            <dd>Private</dd>
+          </div>
+          <div>
+            <dt>Default branch</dt>
+            <dd>main</dd>
+          </div>
+          <div>
+            <dt>Build cache</dt>
+            <dd>Enabled</dd>
+          </div>
+        </dl>
+        <p class="demo-note">
+          The inner popup is 640px wide and its open/close events run through subComponents.
+        </p>
+        <template #footer>
+          <UButton variant="secondary" @click="dialog?.requestClose()">Cancel</UButton>
+          <UButton variant="primary" @click="dialog?.requestClose()">Save</UButton>
+        </template>
+      </UDialog>
+      <p v-if="lastEvent" class="demo-hint">Inner event: {{ lastEvent }}</p>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">Inline preview</h3>
+      <div class="inline-frame">
+        <UDialog inline title="Inline dialog" size="sm">
+          <p class="demo-note">Rendered in the document flow without mask or stacking.</p>
+        </UDialog>
+      </div>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--uilo-space-6);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--uilo-space-3) var(--uilo-space-6);
+  margin: 0;
+}
+
+.settings-grid dt {
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
+
+.settings-grid dd {
+  margin: var(--uilo-space-1) 0 0;
+  color: var(--uilo-color-text-primary);
+  font-size: var(--uilo-font-size-13);
+}
+
+.inline-frame {
+  width: 320px;
+}
+
+.demo-note {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+}
+
+.demo-hint {
+  margin: 0;
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
 
 ## API
 
@@ -196,17 +509,17 @@ const open = ref(false);
 
 #### `SubComponents`
 
-内部组件配置。
+Internal component configuration.
 
-| Field    | Type              | Default | Description |
-| -------- | ----------------- | ------- | ----------- |
-| `popup?` | `DialogPopupPart` | `—`     | 内部弹层。  |
+| Field    | Type              | Default | Description     |
+| -------- | ----------------- | ------- | --------------- |
+| `popup?` | `DialogPopupPart` | `—`     | Internal popup. |
 
 #### `DialogPopupPart`
 
-内部弹层配置。
+Internal popup configuration.
 
-| Field     | Type                        | Default | Description  |
-| --------- | --------------------------- | ------- | ------------ |
-| `props?`  | `Partial<PopupProps>`       | `—`     | 弹层 props。 |
-| `events?` | `EventHandlers<PopupEmits>` | `—`     | 弹层事件。   |
+| Field     | Type                        | Default | Description   |
+| --------- | --------------------------- | ------- | ------------- |
+| `props?`  | `Partial<PopupProps>`       | `—`     | Popup props.  |
+| `events?` | `EventHandlers<PopupEmits>` | `—`     | Popup events. |

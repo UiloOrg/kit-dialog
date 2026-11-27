@@ -9,6 +9,7 @@
 - 分类：浮层
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-dialog](https://github.com/UiloOrg/kit-dialog)
+- 文档：[uilo.dev/zh-CN/components/dialog](https://uilo.dev/zh-CN/components/dialog)
 
 ## 安装
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-dialog
 ```
 
 ## 使用
+
+```ts
+import { UDialog } from '@uilo/kit-dialog';
+```
+
+## 示例
+
+### 基础用法
 
 ```vue
 <script setup lang="ts">
@@ -139,12 +148,312 @@ const open = ref(false);
 </style>
 ```
 
-## 示例
+### 遮罩与关闭控制
 
-- `BasicDemo.vue`：基础用法
-- `FeaturesDemo.vue`：遮罩与关闭控制
-- `FunctionDemo.vue`：函数调用
-- `InnerDemo.vue`：内部弹层配置
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UDialog, type DialogExpose } from '@uilo/kit-dialog';
+
+const locked = ref(false);
+const guardOpen = ref(false);
+const allowClose = ref(false);
+const noCloseOpen = ref(false);
+const headerOpen = ref(false);
+const dialog = ref<DialogExpose | null>(null);
+const beforeClose = (): boolean => allowClose.value;
+</script>
+
+<template>
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">遮罩与 Esc 控制</h3>
+      <UButton @click="locked = true">打开对话框</UButton>
+      <UDialog
+        v-model:open="locked"
+        append-to="body"
+        title="高级设置"
+        size="sm"
+        :close-on-backdrop="false"
+        :close-on-escape="false"
+        :lock-scroll="true"
+        :trap-focus="true"
+      >
+        <p class="demo-note">点击遮罩或按 Esc 不会关闭，只能使用底部按钮。</p>
+        <template #footer>
+          <UButton variant="secondary" @click="locked = false">关闭</UButton>
+        </template>
+      </UDialog>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">关闭拦截</h3>
+      <UButton @click="guardOpen = true">打开对话框</UButton>
+      <UDialog
+        ref="dialog"
+        v-model:open="guardOpen"
+        title="确认离开"
+        size="sm"
+        :before-close="beforeClose"
+      >
+        <p class="demo-note">未允许时，遮罩、Esc 与关闭按钮都会调用 beforeClose 并保持打开。</p>
+        <UButton size="sm" variant="secondary" @click="allowClose = !allowClose">
+          允许关闭：{{ allowClose ? '是' : '否' }}
+        </UButton>
+        <template #footer>
+          <UButton size="sm" @click="dialog?.requestClose()">请求关闭</UButton>
+        </template>
+      </UDialog>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">无关闭按钮</h3>
+      <UButton @click="noCloseOpen = true">打开对话框</UButton>
+      <UDialog v-model:open="noCloseOpen" title="条款更新" size="sm" :closable="false">
+        <p class="demo-note">头部不显示右上角关闭按钮，操作集中在底部。</p>
+        <template #footer>
+          <UButton variant="secondary" @click="noCloseOpen = false">稍后再说</UButton>
+          <UButton variant="primary" @click="noCloseOpen = false">同意</UButton>
+        </template>
+      </UDialog>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">自定义头部</h3>
+      <UButton @click="headerOpen = true">打开对话框</UButton>
+      <UDialog v-model:open="headerOpen" label="发布新版本" size="sm">
+        <template #header>
+          <div class="dialog-head">
+            <strong>发布新版本</strong>
+            <span>v0.2.0 · 待审核</span>
+          </div>
+        </template>
+        <p class="demo-note">头部完全由插槽决定，关闭按钮仍由组件提供。</p>
+        <template #footer>
+          <UButton variant="secondary" @click="headerOpen = false">取消</UButton>
+          <UButton variant="primary" @click="headerOpen = false">提交审核</UButton>
+        </template>
+      </UDialog>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--uilo-space-6);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.dialog-head {
+  display: grid;
+  gap: var(--uilo-space-1);
+}
+
+.dialog-head span {
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
+
+.demo-note {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+}
+</style>
+```
+
+### 函数调用
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { openDialog } from '@uilo/kit-dialog';
+
+const result = ref('');
+
+const open = (): void => {
+  openDialog({
+    message: '删除后，项目内的构建产物与历史记录将不可恢复。',
+    props: { title: '删除项目', label: '删除项目', size: 'sm' },
+    showCancel: true,
+    showConfirm: true,
+    confirmText: '删除',
+    cancelText: '取消',
+    onConfirm: () => (result.value = '已删除项目'),
+    onCancel: () => (result.value = '已取消'),
+  });
+};
+</script>
+
+<template>
+  <div class="dialog-function">
+    <UButton variant="danger" @click="open">删除项目</UButton>
+    <p v-if="result" class="dialog-function__result">{{ result }}</p>
+  </div>
+</template>
+
+<style scoped>
+.dialog-function {
+  display: grid;
+  justify-items: start;
+  gap: var(--uilo-space-2);
+}
+
+.dialog-function__result {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+}
+</style>
+```
+
+### 内部弹层配置
+
+```vue
+<script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+import { ref } from 'vue';
+
+import { UDialog, type DialogExpose } from '@uilo/kit-dialog';
+
+const open = ref(false);
+const dialog = ref<DialogExpose | null>(null);
+const lastEvent = ref('');
+</script>
+
+<template>
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">宽对话框与内部事件</h3>
+      <UButton variant="primary" @click="open = true">打开宽对话框</UButton>
+      <UDialog
+        ref="dialog"
+        v-model:open="open"
+        title="项目设置"
+        label="项目设置"
+        :sub-components="{
+          popup: {
+            props: { width: 640 },
+            events: {
+              opened: () => (lastEvent = 'opened'),
+              closed: () => (lastEvent = 'closed'),
+            },
+          },
+        }"
+      >
+        <dl class="settings-grid">
+          <div>
+            <dt>项目名称</dt>
+            <dd>uilo-stack</dd>
+          </div>
+          <div>
+            <dt>可见范围</dt>
+            <dd>私有</dd>
+          </div>
+          <div>
+            <dt>默认分支</dt>
+            <dd>main</dd>
+          </div>
+          <div>
+            <dt>构建缓存</dt>
+            <dd>已启用</dd>
+          </div>
+        </dl>
+        <p class="demo-note">内部弹层宽度为 640px，并通过 subComponents 监听开合事件。</p>
+        <template #footer>
+          <UButton variant="secondary" @click="dialog?.requestClose()">取消</UButton>
+          <UButton variant="primary" @click="dialog?.requestClose()">保存</UButton>
+        </template>
+      </UDialog>
+      <p v-if="lastEvent" class="demo-hint">内部事件：{{ lastEvent }}</p>
+    </section>
+
+    <section class="demo-item">
+      <h3 class="demo-item__title">内联预览</h3>
+      <div class="inline-frame">
+        <UDialog inline title="内联对话框" size="sm">
+          <p class="demo-note">内联渲染在文档流中，不产生遮罩与层级。</p>
+        </UDialog>
+      </div>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--uilo-space-6);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--uilo-space-3) var(--uilo-space-6);
+  margin: 0;
+}
+
+.settings-grid dt {
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
+
+.settings-grid dd {
+  margin: var(--uilo-space-1) 0 0;
+  color: var(--uilo-color-text-primary);
+  font-size: var(--uilo-font-size-13);
+}
+
+.inline-frame {
+  width: 320px;
+}
+
+.demo-note {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+}
+
+.demo-hint {
+  margin: 0;
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
 
 ## API
 

@@ -2,17 +2,32 @@
 import type { OverlayTarget } from '@uilo/kit-overlay';
 import type { PopupEmits, PopupExpose, PopupProps } from '@uilo/kit-popup';
 
-/** 内部弹层配置。 */
+/**
+ * 内部弹层配置。
+ * @en Internal popup configuration.
+ */
 export interface DialogPopupPart {
-  /** 弹层 props。 */
+  /**
+   * 弹层 props。
+   * @en Popup props.
+   */
   props?: Partial<PopupProps>;
-  /** 弹层事件。 */
+  /**
+   * 弹层事件。
+   * @en Popup events.
+   */
   events?: EventHandlers<PopupEmits>;
 }
 
-/** 内部组件配置。 */
+/**
+ * 内部组件配置。
+ * @en Internal component configuration.
+ */
 export interface SubComponents {
-  /** 内部弹层。 */
+  /**
+   * 内部弹层。
+   * @en Internal popup.
+   */
   popup?: DialogPopupPart;
 }
 
@@ -65,7 +80,10 @@ export interface Props {
    * @default false
    */
   inline?: boolean;
-  /** 内部组件配置。 */
+  /**
+   * 内部组件配置。
+   * @en Internal component configuration.
+   */
   subComponents?: SubComponents;
 }
 

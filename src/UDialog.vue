@@ -46,6 +46,9 @@ export interface Props {
    * @default 'md'
    */
   size?: 'sm' | 'md' | 'lg';
+  /** 面板宽度，覆盖尺寸预设；数字按像素处理。
+   * @en Panel width overriding the preset; numbers are pixels. */
+  width?: number | string;
   /**
    * 点击遮罩关闭。
    * @default true
@@ -156,6 +159,7 @@ const popupProps = computed<PopupProps>(() => {
     appendTo: props.appendTo,
     position: 'center',
     size: size.value,
+    ...(props.width !== undefined ? { width: props.width } : {}),
     closeOnBackdrop: props.closeOnBackdrop ?? true,
     closeOnEscape: props.closeOnEscape ?? true,
     lockScroll: props.lockScroll ?? true,

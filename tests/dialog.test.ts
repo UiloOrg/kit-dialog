@@ -27,6 +27,15 @@ describe('UDialog', () => {
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false);
   });
 
+  it('支持宽度覆盖', () => {
+    const wrapper = mount(UDialog, {
+      ...options,
+      props: { open: true, title: '标题', width: 640 },
+    });
+    const panel = wrapper.find('.u-popup__panel');
+    expect(panel.attributes('style')).toContain('width: 640px');
+  });
+
   it('点击遮罩、按 Esc 都会请求关闭', async () => {
     const wrapper = mount(UDialog, { ...options, props: { open: true, title: '标题' } });
     await wrapper.find('.u-mask').trigger('click');

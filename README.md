@@ -472,6 +472,7 @@ const lastEvent = ref('');
 | `title?`           | `string`                            | `—`     | Dialog title.                                            |
 | `label?`           | `string`                            | `—`     | Accessible name when no title is provided.               |
 | `size?`            | `'sm' \| 'md' \| 'lg'`              | `'md'`  | Panel size; falls back to the global config, then md.    |
+| `width?`           | `number \| string`                  | `—`     | Panel width overriding the preset; numbers are pixels.   |
 | `closeOnBackdrop?` | `boolean`                           | `true`  | Close when the backdrop is clicked.                      |
 | `closeOnEscape?`   | `boolean`                           | `true`  | Close on Escape.                                         |
 | `closable?`        | `boolean`                           | `true`  | Show the close button in the header.                     |

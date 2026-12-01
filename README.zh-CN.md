@@ -4,7 +4,7 @@
 
 > 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
 
-模态对话框，支持尺寸、遮罩与 Esc 关闭、焦点管理以及头/脚插槽。
+模态对话框，支持尺寸、宽度覆盖、遮罩与 Esc 关闭、焦点管理以及头/脚插槽。
 
 - 分类：浮层
 - 起始版本：0.1.0
@@ -466,6 +466,7 @@ const lastEvent = ref('');
 | `title?`           | `string`                            | `—`     | 标题。                                          |
 | `label?`           | `string`                            | `—`     | 无标题时的无障碍名称。                          |
 | `size?`            | `'sm' \| 'md' \| 'lg'`              | `'md'`  | 尺寸档位；未传入时跟随全局配置，未配置回退 md。 |
+| `width?`           | `number \| string`                  | `—`     | 面板宽度，覆盖尺寸预设；数字按像素处理。        |
 | `closeOnBackdrop?` | `boolean`                           | `true`  | 点击遮罩关闭。                                  |
 | `closeOnEscape?`   | `boolean`                           | `true`  | 按 Esc 关闭。                                   |
 | `closable?`        | `boolean`                           | `true`  | 是否显示右上角关闭按钮。                        |

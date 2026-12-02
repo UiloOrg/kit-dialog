@@ -463,8 +463,8 @@ const lastEvent = ref('');
 | ------------------ | ----------------------------------- | ------- | ----------------------------------------------- |
 | `open`             | `boolean`                           | `—`     | 是否打开。                                      |
 | `appendTo?`        | `OverlayTarget`                     | `—`     | 挂载位置；默认使用全局 overlay 容器。           |
-| `title?`           | `string`                            | `—`     | 标题。                                          |
-| `label?`           | `string`                            | `—`     | 无标题时的无障碍名称。                          |
+| `title?`           | `string`                            | `''`    | 标题。                                          |
+| `label?`           | `string`                            | `''`    | 无标题时的无障碍名称。                          |
 | `size?`            | `'sm' \| 'md' \| 'lg'`              | `'md'`  | 尺寸档位；未传入时跟随全局配置，未配置回退 md。 |
 | `width?`           | `number \| string`                  | `—`     | 面板宽度，覆盖尺寸预设；数字按像素处理。        |
 | `closeOnBackdrop?` | `boolean`                           | `true`  | 点击遮罩关闭。                                  |
@@ -474,7 +474,7 @@ const lastEvent = ref('');
 | `trapFocus?`       | `boolean`                           | `true`  | 焦点限制在对话框内。                            |
 | `beforeClose?`     | `() => boolean \| Promise<boolean>` | `—`     | 关闭前拦截；返回 false 阻止关闭。               |
 | `inline?`          | `boolean`                           | `false` | 内联渲染在文档流中，用于文档或嵌入式预览。      |
-| `subComponents?`   | `SubComponents`                     | `—`     | 内部组件配置。                                  |
+| `subComponents?`   | `SubComponents`                     | `{}`    | 内部组件配置。                                  |
 
 ### 事件
 

@@ -469,8 +469,8 @@ const lastEvent = ref('');
 | ------------------ | ----------------------------------- | ------- | -------------------------------------------------------- |
 | `open`             | `boolean`                           | `—`     | Whether the dialog is open.                              |
 | `appendTo?`        | `OverlayTarget`                     | `—`     | Mount target; defaults to the global overlay container.  |
-| `title?`           | `string`                            | `—`     | Dialog title.                                            |
-| `label?`           | `string`                            | `—`     | Accessible name when no title is provided.               |
+| `title?`           | `string`                            | `''`    | Dialog title.                                            |
+| `label?`           | `string`                            | `''`    | Accessible name when no title is provided.               |
 | `size?`            | `'sm' \| 'md' \| 'lg'`              | `'md'`  | Panel size; falls back to the global config, then md.    |
 | `width?`           | `number \| string`                  | `—`     | Panel width overriding the preset; numbers are pixels.   |
 | `closeOnBackdrop?` | `boolean`                           | `true`  | Close when the backdrop is clicked.                      |
@@ -480,7 +480,7 @@ const lastEvent = ref('');
 | `trapFocus?`       | `boolean`                           | `true`  | Trap focus inside the dialog.                            |
 | `beforeClose?`     | `() => boolean \| Promise<boolean>` | `—`     | Intercept closing; return false to keep it open.         |
 | `inline?`          | `boolean`                           | `false` | Render inline in the document flow for docs or previews. |
-| `subComponents?`   | `SubComponents`                     | `—`     | Subcomponent configuration.                              |
+| `subComponents?`   | `SubComponents`                     | `{}`    | Subcomponent configuration.                              |
 
 ### Events
 

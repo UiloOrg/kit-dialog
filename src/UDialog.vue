@@ -122,7 +122,7 @@ export interface Expose {
 </script>
 
 <script setup lang="ts">
-import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
+import { useComponentSize, useUiloLocale, useComponentProps } from '@uilo/kit-config';
 import { UPopup } from '@uilo/kit-popup';
 import { mergeSubEvents, mergeSubProps } from '@uilo/kit-sub-components';
 import { useId } from '@uilo/kit-use-id';
@@ -130,7 +130,7 @@ import { computed, ref, useSlots } from 'vue';
 
 import type { EventHandlers } from '@uilo/kit-sub-components';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   title: '',
   label: '',
   closeOnBackdrop: true,
@@ -142,9 +142,10 @@ const props = withDefaults(defineProps<Props>(), {
   subComponents: () => ({}),
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UDialog', rawProps);
 const { locale } = useUiloLocale();
 const slots = useSlots();
-const size = useComponentSize(props, ['sm', 'md', 'lg']);
+const resolvedSize = useComponentSize(props, ['sm', 'md', 'lg'], 'UDialog');
 defineSlots<Slots>();
 
 const titleId = useId('u-dialog-title');
@@ -158,7 +159,7 @@ const popupProps = computed<PopupProps>(() => {
     open: props.open,
     appendTo: props.appendTo,
     position: 'center',
-    size: size.value,
+    size: resolvedSize.value,
     ...(props.width !== undefined ? { width: props.width } : {}),
     closeOnBackdrop: props.closeOnBackdrop ?? true,
     closeOnEscape: props.closeOnEscape ?? true,

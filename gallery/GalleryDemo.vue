@@ -1,90 +1,90 @@
 <script setup lang="ts">
+import { UButton } from '@uilo/kit-button';
+
 import { UDialog } from '@uilo/kit-dialog';
 </script>
 
 <template>
   <div class="gallery-demo">
-    <div class="wide"><UDialog inline :open="true" title="对话框标题">对话框内容</UDialog></div>
+    <UDialog inline :open="true" label="对话框预览" size="sm">
+      <template #header><span class="gallery-demo__title">对话框标题</span></template>
+      <span class="gallery-demo__text">删除后不可恢复。</span>
+      <template #footer>
+        <div class="gallery-demo__actions">
+          <UButton size="sm">取消</UButton>
+          <UButton size="sm" variant="primary">确认</UButton>
+        </div>
+      </template>
+    </UDialog>
   </div>
 </template>
 
 <style scoped>
 .gallery-demo {
   box-sizing: border-box;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--uilo-space-2);
-  width: 180px;
-  padding: var(--uilo-space-3);
-  border-radius: var(--uilo-radius-lg);
-  background: var(--uilo-color-bg-surface);
-  box-shadow: var(--uilo-shadow-sm);
-}
-
-.gallery-demo > * {
-  flex-shrink: 0;
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  gap: var(--uilo-space-2);
-}
-
-.block {
   position: relative;
-  width: 100%;
-  height: 64px;
-}
-
-.media {
-  width: 100%;
-}
-
-.bar {
-  padding: var(--uilo-space-1) var(--uilo-space-2);
-  border-radius: var(--uilo-radius-sm);
-  background: var(--uilo-color-bg-subtle);
-  color: var(--uilo-color-text-secondary);
-  font-size: var(--uilo-font-size-12);
-}
-
-.cell {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 28px;
-  border-radius: var(--uilo-radius-sm);
-  background: var(--uilo-color-brand-100);
-  color: var(--uilo-color-brand-700);
-  font-size: var(--uilo-font-size-12);
+  width: 200px;
+  padding: var(--uilo-space-2);
+  overflow: hidden;
+  border-radius: var(--uilo-radius-lg);
+  background-color: var(--uilo-color-bg-subtle);
 }
 
-.wide {
+.gallery-demo::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background-color: color-mix(in oklch, var(--uilo-color-text-primary) 16%, transparent);
+}
+
+.gallery-demo :deep(.u-popup) {
+  position: relative;
+  z-index: 1;
+  width: 168px;
+}
+
+.gallery-demo :deep(.u-popup__panel) {
   width: 100%;
+  overflow: hidden;
+  border-radius: var(--uilo-radius-md);
+  box-shadow: var(--uilo-shadow-lg);
 }
 
-.caption {
+.gallery-demo :deep(.u-dialog__header) {
+  padding: var(--uilo-space-1) var(--uilo-space-2);
+}
+
+.gallery-demo :deep(.u-dialog__body) {
+  padding: var(--uilo-space-1) var(--uilo-space-2);
+}
+
+.gallery-demo :deep(.u-dialog__footer) {
+  padding: var(--uilo-space-1) var(--uilo-space-2);
+}
+
+.gallery-demo__title {
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-semibold);
+}
+
+.gallery-demo__text {
   color: var(--uilo-color-text-secondary);
   font-size: var(--uilo-font-size-12);
 }
 
-.block__lines {
+.gallery-demo__actions {
   display: flex;
-  flex-direction: column;
-  gap: var(--uilo-space-1);
-  padding: var(--uilo-space-2);
+  gap: var(--uilo-space-2);
+  width: 100%;
+  justify-content: flex-end;
 }
 
-.block__lines i {
-  height: var(--uilo-space-1);
-  border-radius: var(--uilo-radius-full);
-  background: var(--uilo-color-border-subtle);
-}
-
-.block__lines i:last-child {
-  width: 60%;
+.gallery-demo__actions :deep(.u-button) {
+  height: 24px;
+  padding: 0 var(--uilo-space-2);
+  font-size: var(--uilo-font-size-12);
 }
 </style>

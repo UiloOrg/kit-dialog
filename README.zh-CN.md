@@ -518,3 +518,74 @@ const lastEvent = ref('');
 | --------- | --------------------------- | ------ | ------------ |
 | `props?`  | `Partial<PopupProps>`       | `—`    | 弹层 props。 |
 | `events?` | `EventHandlers<PopupEmits>` | `—`    | 弹层事件。   |
+
+#### `DialogMessage`
+
+弹窗内容：字符串或渲染函数。
+
+```ts
+string | (() => VNodeChild);
+```
+
+#### `DialogOptions`
+
+函数式弹窗选项：保留 props、events、slots 全部能力。
+
+| 字段           | 类型                                              | 默认值 | 说明                                         |
+| -------------- | ------------------------------------------------- | ------ | -------------------------------------------- |
+| `message?`     | `DialogMessage`                                   | `—`    | 主体内容；等价于默认插槽。                   |
+| `props?`       | `Partial<Props>`                                  | `—`    | 组件 props，优先级高于顶层字段。             |
+| `events?`      | `Record<string, (...args: unknown[]) => void>`    | `—`    | 组件事件，如 `{ close: fn }`。               |
+| `slots?`       | `Record<string, (...args: unknown[]) => unknown>` | `—`    | 组件插槽；传入后覆盖 `message` 与默认按钮。  |
+| `appendTo?`    | `OverlayTarget`                                   | `—`    | 单次挂载点；默认使用全局挂载点。             |
+| `confirmText?` | `string`                                          | `—`    | 确认按钮文本；为空也渲染按钮，只是没有文字。 |
+| `cancelText?`  | `string`                                          | `—`    | 取消按钮文本。                               |
+| `showConfirm?` | `boolean`                                         | `—`    | 是否显示确认按钮。                           |
+| `showCancel?`  | `boolean`                                         | `—`    | 是否显示取消按钮。                           |
+| `onConfirm?`   | `() => void`                                      | `—`    | 点击确认。                                   |
+| `onCancel?`    | `() => void`                                      | `—`    | 点击取消。                                   |
+| `onClose?`     | `() => void`                                      | `—`    | 关闭后回调。                                 |
+
+### 函数
+
+#### `openDialog`
+
+```ts
+openDialog(options?: DialogOptions | string): ImperativeHandle<Record<string, unknown>>
+```
+
+函数式打开对话框，返回控制句柄。
+
+| 参数       | 类型                      | 默认值 | 说明 |
+| ---------- | ------------------------- | ------ | ---- |
+| `options?` | `DialogOptions \| string` | —      | —    |
+
+**返回值**：`ImperativeHandle<Record<string, unknown>>`
+
+#### `alert`
+
+```ts
+alert(options?: DialogOptions | string): Promise<void>
+```
+
+函数式确认框，关闭后 resolve。
+
+| 参数       | 类型                      | 默认值 | 说明 |
+| ---------- | ------------------------- | ------ | ---- |
+| `options?` | `DialogOptions \| string` | `{}`   | —    |
+
+**返回值**：`Promise<void>`
+
+#### `confirm`
+
+```ts
+confirm(options?: DialogOptions | string): Promise<boolean>
+```
+
+函数式确认框，确认 resolve(true)，取消或关闭 resolve(false)。
+
+| 参数       | 类型                      | 默认值 | 说明 |
+| ---------- | ------------------------- | ------ | ---- |
+| `options?` | `DialogOptions \| string` | `{}`   | —    |
+
+**返回值**：`Promise<boolean>`

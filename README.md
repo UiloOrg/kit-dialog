@@ -524,3 +524,64 @@ Internal popup configuration.
 | --------- | --------------------------- | ------- | ------------- |
 | `props?`  | `Partial<PopupProps>`       | `—`     | Popup props.  |
 | `events?` | `EventHandlers<PopupEmits>` | `—`     | Popup events. |
+
+#### `DialogMessage`
+
+```ts
+string | (() => VNodeChild);
+```
+
+#### `DialogOptions`
+
+| Field          | Type                                              | Default | Description |
+| -------------- | ------------------------------------------------- | ------- | ----------- |
+| `message?`     | `DialogMessage`                                   | `—`     | —           |
+| `props?`       | `Partial<Props>`                                  | `—`     | —           |
+| `events?`      | `Record<string, (...args: unknown[]) => void>`    | `—`     | —           |
+| `slots?`       | `Record<string, (...args: unknown[]) => unknown>` | `—`     | —           |
+| `appendTo?`    | `OverlayTarget`                                   | `—`     | —           |
+| `confirmText?` | `string`                                          | `—`     | —           |
+| `cancelText?`  | `string`                                          | `—`     | —           |
+| `showConfirm?` | `boolean`                                         | `—`     | —           |
+| `showCancel?`  | `boolean`                                         | `—`     | —           |
+| `onConfirm?`   | `() => void`                                      | `—`     | —           |
+| `onCancel?`    | `() => void`                                      | `—`     | —           |
+| `onClose?`     | `() => void`                                      | `—`     | —           |
+
+### Functions
+
+#### `openDialog`
+
+```ts
+openDialog(options?: DialogOptions | string): ImperativeHandle<Record<string, unknown>>
+```
+
+| Parameter  | Type                      | Default | Description |
+| ---------- | ------------------------- | ------- | ----------- |
+| `options?` | `DialogOptions \| string` | —       | —           |
+
+**Returns**：`ImperativeHandle<Record<string, unknown>>`
+
+#### `alert`
+
+```ts
+alert(options?: DialogOptions | string): Promise<void>
+```
+
+| Parameter  | Type                      | Default | Description |
+| ---------- | ------------------------- | ------- | ----------- |
+| `options?` | `DialogOptions \| string` | `{}`    | —           |
+
+**Returns**：`Promise<void>`
+
+#### `confirm`
+
+```ts
+confirm(options?: DialogOptions | string): Promise<boolean>
+```
+
+| Parameter  | Type                      | Default | Description |
+| ---------- | ------------------------- | ------- | ----------- |
+| `options?` | `DialogOptions \| string` | `{}`    | —           |
+
+**Returns**：`Promise<boolean>`

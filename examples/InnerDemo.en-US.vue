@@ -111,6 +111,7 @@ const lastEvent = ref('');
 
 .inline-frame {
   width: 320px;
+  max-width: 100%;
 }
 
 .demo-note {

@@ -328,4 +328,17 @@ defineExpose({
 .u-dialog__panel--solo .u-dialog__body {
   padding-top: calc(var(--uilo-space-6) + var(--uilo-space-4));
 }
+
+/* 手机触屏：底部抽屉形态下收紧内边距，给内容更多宽度 */
+@media (pointer: coarse) and (width < 640px) {
+  .u-dialog__header,
+  .u-dialog__footer {
+    padding-right: var(--uilo-space-4);
+    padding-left: var(--uilo-space-4);
+  }
+
+  .u-dialog__body {
+    padding: var(--uilo-space-4);
+  }
+}
 </style>

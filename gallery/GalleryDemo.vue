@@ -26,7 +26,7 @@ import { UDialog } from '@uilo/kit-dialog';
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 200px;
+  width: calc(200 * var(--uilo-unit));
   padding: var(--uilo-space-2);
   overflow: hidden;
   border-radius: var(--uilo-radius-lg);
@@ -43,7 +43,7 @@ import { UDialog } from '@uilo/kit-dialog';
 .gallery-demo :deep(.u-popup) {
   position: relative;
   z-index: 1;
-  width: 168px;
+  width: calc(168 * var(--uilo-unit));
 }
 
 .gallery-demo :deep(.u-popup__panel) {
@@ -83,7 +83,7 @@ import { UDialog } from '@uilo/kit-dialog';
 }
 
 .gallery-demo__actions :deep(.u-button) {
-  height: 24px;
+  height: var(--uilo-size-24);
   padding: 0 var(--uilo-space-2);
   font-size: var(--uilo-font-size-12);
 }

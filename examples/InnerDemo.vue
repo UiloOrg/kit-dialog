@@ -108,7 +108,7 @@ const lastEvent = ref('');
 }
 
 .inline-frame {
-  width: 320px;
+  width: min(100%, var(--uilo-size-320));
   max-width: 100%;
 }
 

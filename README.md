@@ -445,7 +445,7 @@ const lastEvent = ref('');
 }
 
 .inline-frame {
-  width: 320px;
+  width: min(100%, 320px);
   max-width: 100%;
 }
 

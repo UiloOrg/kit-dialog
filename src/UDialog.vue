@@ -243,7 +243,7 @@ defineExpose({
   justify-content: space-between;
   gap: var(--uilo-space-3);
   padding: var(--uilo-space-4) var(--uilo-space-6);
-  border-bottom: 1px solid var(--uilo-color-border-subtle);
+  border-bottom: var(--uilo-border-width-hairline) solid var(--uilo-color-border-subtle);
 }
 
 .u-dialog__title {
@@ -313,7 +313,7 @@ defineExpose({
   justify-content: flex-end;
   gap: var(--uilo-space-2);
   padding: var(--uilo-space-4) var(--uilo-space-6);
-  border-top: 1px solid var(--uilo-color-border-subtle);
+  border-top: var(--uilo-border-width-hairline) solid var(--uilo-color-border-subtle);
   background: var(--uilo-color-bg-subtle);
 }
 

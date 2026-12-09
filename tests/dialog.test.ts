@@ -33,7 +33,7 @@ describe('UDialog', () => {
       props: { open: true, title: '标题', width: 640 },
     });
     const panel = wrapper.find('.u-popup__panel');
-    expect(panel.attributes('style')).toContain('width: 640px');
+    expect(panel.attributes('style')).toContain('calc(640 * var(--uilo-unit))');
   });
 
   it('点击遮罩、按 Esc 都会请求关闭', async () => {
@@ -161,7 +161,7 @@ describe('UDialog subComponents API', () => {
       },
     });
     const panel = wrapper.find('.u-popup__panel').element as HTMLElement;
-    expect(panel.style.width).toBe('640px');
+    expect(panel.style.width).toBe('calc(640 * var(--uilo-unit))');
     expect(panel.classList.contains('custom-dialog-panel')).toBe(true);
 
     await wrapper.find('.u-mask').trigger('click');

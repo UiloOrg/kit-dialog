@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UDialog Dialog
 
 English | [简体中文](https://github.com/UiloOrg/kit-dialog/blob/main/README.zh-CN.md)
@@ -91,8 +98,8 @@ const open = ref(false);
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: var(--uilo-size-40);
+  height: var(--uilo-size-40);
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-action-primary);
   color: var(--uilo-color-action-primary-fg);
@@ -445,7 +452,7 @@ const lastEvent = ref('');
 }
 
 .inline-frame {
-  width: min(100%, 320px);
+  width: min(100%, var(--uilo-size-320));
   max-width: 100%;
 }
 
@@ -472,7 +479,7 @@ const lastEvent = ref('');
 | `appendTo?`        | `OverlayTarget`                     | `—`     | Mount target; defaults to the global overlay container.  |
 | `title?`           | `string`                            | `''`    | Dialog title.                                            |
 | `label?`           | `string`                            | `''`    | Accessible name when no title is provided.               |
-| `size?`            | `'sm' \| 'md' \| 'lg'`              | `'md'`  | Panel size; falls back to the global config, then md.    |
+| `size?`            | `'sm' \| 'md' \| 'lg'`              | `—`     | Panel size; falls back to the global config, then md.    |
 | `width?`           | `number \| string`                  | `—`     | Panel width overriding the preset; numbers are pixels.   |
 | `closeOnBackdrop?` | `boolean`                           | `true`  | Close when the backdrop is clicked.                      |
 | `closeOnEscape?`   | `boolean`                           | `true`  | Close on Escape.                                         |

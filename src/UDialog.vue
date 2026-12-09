@@ -131,6 +131,10 @@ import { computed, ref, useSlots } from 'vue';
 import type { EventHandlers } from '@uilo/kit-sub-components';
 
 const rawProps = withDefaults(defineProps<Props>(), {
+  appendTo: undefined,
+  size: undefined,
+  width: undefined,
+  beforeClose: undefined,
   title: '',
   label: '',
   closeOnBackdrop: true,
@@ -165,6 +169,7 @@ const popupProps = computed<PopupProps>(() => {
     closeOnEscape: props.closeOnEscape ?? true,
     lockScroll: props.lockScroll ?? true,
     trapFocus: props.trapFocus ?? true,
+    initialFocus: 'panel',
     beforeClose: props.beforeClose,
     inline: props.inline ?? false,
     label: props.label,
@@ -259,8 +264,8 @@ defineExpose({
   flex: none;
   align-items: center;
   justify-content: center;
-  width: var(--uilo-space-8);
-  height: var(--uilo-space-8);
+  width: max(var(--uilo-space-8), var(--uilo-control-height-touch-min));
+  height: max(var(--uilo-space-8), var(--uilo-control-height-touch-min));
   padding: 0;
   border: 0;
   border-radius: var(--uilo-radius-full);
@@ -286,11 +291,6 @@ defineExpose({
 .u-dialog__close:hover {
   background: var(--uilo-color-bg-subtle);
   color: var(--uilo-color-text-primary);
-}
-
-.u-dialog__close:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-focus-ring-offset);
 }
 
 .u-dialog__body {

@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UDialog 对话框
 
 [English](https://github.com/UiloOrg/kit-dialog/blob/main/README.md) | 简体中文
@@ -89,8 +96,8 @@ const open = ref(false);
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: var(--uilo-size-40);
+  height: var(--uilo-size-40);
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-action-primary);
   color: var(--uilo-color-action-primary-fg);
@@ -439,7 +446,7 @@ const lastEvent = ref('');
 }
 
 .inline-frame {
-  width: min(100%, 320px);
+  width: min(100%, var(--uilo-size-320));
   max-width: 100%;
 }
 
@@ -466,7 +473,7 @@ const lastEvent = ref('');
 | `appendTo?`        | `OverlayTarget`                     | `—`     | 挂载位置；默认使用全局 overlay 容器。           |
 | `title?`           | `string`                            | `''`    | 标题。                                          |
 | `label?`           | `string`                            | `''`    | 无标题时的无障碍名称。                          |
-| `size?`            | `'sm' \| 'md' \| 'lg'`              | `'md'`  | 尺寸档位；未传入时跟随全局配置，未配置回退 md。 |
+| `size?`            | `'sm' \| 'md' \| 'lg'`              | `—`     | 尺寸档位；未传入时跟随全局配置，未配置回退 md。 |
 | `width?`           | `number \| string`                  | `—`     | 面板宽度，覆盖尺寸预设；数字按像素处理。        |
 | `closeOnBackdrop?` | `boolean`                           | `true`  | 点击遮罩关闭。                                  |
 | `closeOnEscape?`   | `boolean`                           | `true`  | 按 Esc 关闭。                                   |

@@ -49,12 +49,57 @@ describe('UDialog', () => {
   it('可关闭遮罩与 Esc 行为', async () => {
     const wrapper = mount(UDialog, {
       ...options,
-      props: { open: true, title: '标题', closeOnBackdrop: false, closeOnEscape: false },
+      props: {
+        open: true,
+        title: '标题',
+        closeOnBackdrop: false,
+        closeOnEscape: false,
+      },
     });
     await wrapper.find('.u-mask').trigger('click');
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     await wrapper.vm.$nextTick();
     expect(wrapper.emitted('update:open')).toBeUndefined();
+  });
+
+  it('关闭按钮请求关闭并暴露根元素', async () => {
+    const wrapper = mount(UDialog, { ...options, props: { open: true, title: '标题' } });
+    const exposed = wrapper.vm as unknown as { root: HTMLElement | null };
+    expect(exposed.root).toBe(wrapper.find('.u-popup').element);
+    await wrapper.find('.u-dialog__close').trigger('click');
+    expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false]);
+  });
+
+  it('closable=false 且无标题时不渲染头部', () => {
+    const wrapper = mount(UDialog, {
+      ...options,
+      props: { open: true, closable: false },
+    });
+    expect(wrapper.find('.u-dialog__header').exists()).toBe(false);
+  });
+
+  it('移除后根元素为空且请求关闭回退为外部事件', () => {
+    const wrapper = mount(UDialog, { ...options, props: { open: true, title: '标题' } });
+    const exposed = wrapper.vm as unknown as {
+      root: HTMLElement | null;
+      requestClose: () => void;
+    };
+    wrapper.unmount();
+    expect(exposed.root).toBeNull();
+    expect(() => exposed.requestClose()).not.toThrow();
+  });
+
+  it('支持自定义头部插槽并转发离场事件', async () => {
+    const wrapper = mount(UDialog, {
+      ...options,
+      props: { open: true },
+      slots: { header: '自定义标题' },
+    });
+    expect(wrapper.find('.u-dialog__header').text()).toBe('自定义标题');
+    await wrapper.setProps({ open: false });
+    await vi.waitFor(() => expect(wrapper.emitted('closed')).toHaveLength(1), {
+      timeout: 3000,
+    });
   });
 });
 
@@ -128,6 +173,28 @@ describe('openDialog options', () => {
     );
     button!.click();
     await expect(promise).resolves.toBe(false);
+  });
+
+  it('openDialog 仅显示取消按钮时仍渲染底部操作', async () => {
+    const target = document.createElement('div');
+    document.body.appendChild(target);
+    const handle = openDialog({
+      message: '内容',
+      showCancel: true,
+      showConfirm: false,
+      cancelText: '取消',
+      appendTo: target,
+    });
+    await nextTick();
+    const labels = Array.from(target.querySelectorAll('button'))
+      .map((item) => item.textContent?.trim())
+      .filter(Boolean);
+    expect(labels).toEqual(['取消']);
+    handle.close();
+    await vi.waitFor(() => expect(target.querySelector('.u-dialog')).toBeNull(), {
+      timeout: 3000,
+    });
+    target.remove();
   });
 });
 

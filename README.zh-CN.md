@@ -12,7 +12,6 @@
 模态对话框，支持尺寸、宽度覆盖、遮罩与 Esc 关闭、焦点管理以及头/脚插槽。
 
 - 分类：浮层
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-dialog](https://github.com/UiloOrg/kit-dialog)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/dialog](https://uiloorg.github.io/kit/zh-CN/components/dialog)
 

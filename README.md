@@ -12,7 +12,6 @@ English | [简体中文](https://github.com/UiloOrg/kit-dialog/blob/main/README.
 Modal dialog with sizes, backdrop and Escape dismissal, focus management and header/footer slots.
 
 - Category: Overlay
-- Since: 0.1.0
 - Repository: [UiloOrg/kit-dialog](https://github.com/UiloOrg/kit-dialog)
 - Documentation: [uiloorg.github.io/kit/components/dialog](https://uiloorg.github.io/kit/components/dialog)
 

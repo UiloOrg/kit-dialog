@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-dialog",
   "version": "1.0.0",
-  "description": "Uilo base-vue UDialog 组件",
+  "description": "UDialog component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

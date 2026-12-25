@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
-    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://uiloorg.github.io/kit/brand/uilo-kit-lockup-dark.svg" />
+    <img src="https://uiloorg.github.io/kit/brand/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
   </picture>
 </p>
 
@@ -513,6 +513,14 @@ const lastEvent = ref('');
 
 ### Type definitions
 
+#### `OverlayTarget`
+
+Overlay target: element, selector, or null for the default overlay container.
+
+```ts
+HTMLElement | string | null | undefined;
+```
+
 #### `SubComponents`
 
 Internal component configuration.
@@ -529,6 +537,14 @@ Internal popup configuration.
 | --------- | --------------------------- | ------- | ------------- |
 | `props?`  | `Partial<PopupProps>`       | `—`     | Popup props.  |
 | `events?` | `EventHandlers<PopupEmits>` | `—`     | Popup events. |
+
+#### `EventHandlers`
+
+```ts
+{
+  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
+}
+```
 
 #### `DialogMessage`
 
@@ -565,7 +581,7 @@ openDialog(options?: DialogOptions | string): ImperativeHandle<Record<string, un
 | ---------- | ------------------------- | ------- | ----------- |
 | `options?` | `DialogOptions \| string` | —       | —           |
 
-**Returns**：`ImperativeHandle<Record<string, unknown>>`
+**Returns**: `ImperativeHandle<Record<string, unknown>>`
 
 #### `alert`
 
@@ -577,7 +593,7 @@ alert(options?: DialogOptions | string): Promise<void>
 | ---------- | ------------------------- | ------- | ----------- |
 | `options?` | `DialogOptions \| string` | `{}`    | —           |
 
-**Returns**：`Promise<void>`
+**Returns**: `Promise<void>`
 
 #### `confirm`
 
@@ -589,4 +605,4 @@ confirm(options?: DialogOptions | string): Promise<boolean>
 | ---------- | ------------------------- | ------- | ----------- |
 | `options?` | `DialogOptions \| string` | `{}`    | —           |
 
-**Returns**：`Promise<boolean>`
+**Returns**: `Promise<boolean>`

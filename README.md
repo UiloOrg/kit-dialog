@@ -513,14 +513,6 @@ const lastEvent = ref('');
 
 ### Type definitions
 
-#### `OverlayTarget`
-
-Overlay target: element, selector, or null for the default overlay container.
-
-```ts
-HTMLElement | string | null | undefined;
-```
-
 #### `SubComponents`
 
 Internal component configuration.
@@ -537,14 +529,6 @@ Internal popup configuration.
 | --------- | --------------------------- | ------- | ------------- |
 | `props?`  | `Partial<PopupProps>`       | `—`     | Popup props.  |
 | `events?` | `EventHandlers<PopupEmits>` | `—`     | Popup events. |
-
-#### `EventHandlers`
-
-```ts
-{
-  [K in keyof E]?: (...args: E[K] extends unknown[] ? E[K] : never) => void;
-}
-```
 
 #### `DialogMessage`
 
